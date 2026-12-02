@@ -1290,7 +1290,7 @@ document.addEventListener("DOMContentLoaded", () => {
         botaoProximo.disabled = true;
         botaoProximo.textContent = "Escolha uma resposta";
 
-        numeroElemento.textContent = `Questão ${atual + 1} de ${perguntas.length}`;
+        numeroElemento.textContent = `Questão ${atual + 1} de ${perguntas.length} · sorteadas de ${missoes[indice].perguntas.length}`;
 
         const progresso = Math.round((atual / perguntas.length) * 100);
         porcentagemElemento.textContent = `${progresso}%`;
