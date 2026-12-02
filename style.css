@@ -2958,3 +2958,12 @@ symbol .cheio {
         grid-row: span 2;
     }
 }
+
+/* Cartão da senha do ADM */
+.adm-senha {
+    margin-bottom: 18px;
+}
+
+.adm-senha form {
+    max-width: 560px;
+}

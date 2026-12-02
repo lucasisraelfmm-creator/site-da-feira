@@ -185,6 +185,18 @@
             </div>
         </div>
 
+
+        <!-- Senha do ADM -->
+        <div class="adm-cartao adm-senha">
+            <h2><svg class="icone" aria-hidden="true"><use href="#i-cadeado"/></svg> Criar ou trocar minha senha</h2>
+            <p class="adm-sub">Se você entrou com o Google, crie aqui uma senha para também conseguir entrar com e-mail e senha.</p>
+            <form id="formSenha" class="adm-linha">
+                <input type="password" id="novaSenha" minlength="6" autocomplete="new-password" placeholder="Nova senha (mínimo 6 caracteres)" aria-label="Nova senha" required>
+                <button type="submit" class="botao-principal">Salvar senha</button>
+            </form>
+            <p class="adm-mensagem" id="mensagemSenha" role="alert"></p>
+        </div>
+
         <!-- Lista de jogadores -->
         <div class="adm-cartao">
             <div class="adm-lista-topo">

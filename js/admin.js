@@ -9,7 +9,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
     getAuth, onAuthStateChanged, signInWithPopup, signInWithRedirect, GoogleAuthProvider,
     signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification,
-    sendPasswordResetEmail, signOut
+    sendPasswordResetEmail, signOut, EmailAuthProvider, linkWithCredential, updatePassword
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
     getFirestore, collection, doc, onSnapshot, updateDoc, deleteDoc, setDoc,
@@ -53,10 +53,13 @@ const ehAdm = (email) => EMAILS_ADM.includes(String(email || "").toLowerCase());
 function traduzirErro(erro) {
     const codigo = erro && erro.code ? erro.code : "";
     const textos = {
-        "auth/invalid-credential": "E-mail ou senha errados.",
+        "auth/invalid-credential": "E-mail ou senha errados. Se você já entrou antes pelo Google, use o botão \"Entrar com Google\" e crie sua senha lá dentro do painel.",
         "auth/wrong-password": "Senha errada.",
         "auth/user-not-found": "Esse e-mail ainda não tem senha. Use \"Primeiro acesso\".",
-        "auth/email-already-in-use": "Esse e-mail já tem senha. É só entrar (ou use \"Esqueci a senha\").",
+        "auth/email-already-in-use": "Esse e-mail já tem cadastro. Se você entrou pelo Google, use \"Entrar com Google\" e crie sua senha dentro do painel. Se já tinha senha, use \"Esqueci a senha\".",
+        "auth/requires-recent-login": "Por segurança, clique em Sair, entre de novo e tente outra vez.",
+        "auth/provider-already-linked": "Essa conta já tem senha. Digite a nova senha para trocar.",
+        "auth/credential-already-in-use": "Esse e-mail já está ligado a outra conta.",
         "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.",
         "auth/invalid-email": "Esse e-mail não é válido.",
         "auth/too-many-requests": "Muitas tentativas. Espere um pouco e tente de novo.",
@@ -535,4 +538,35 @@ $("exportarCsv").addEventListener("click", () => {
     link.download = "ranking-redox-quest.csv";
     link.click();
     URL.revokeObjectURL(link.href);
+});
+
+
+// ============================================
+// CRIAR OU TROCAR A SENHA DO ADM
+// (quem entrou pelo Google ganha também login com senha)
+// ============================================
+
+$("formSenha").addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const usuario = auth.currentUser;
+    const senha = $("novaSenha").value;
+    if (!usuario) return;
+
+    if (senha.length < 6) {
+        mensagem("mensagemSenha", "A senha precisa ter pelo menos 6 caracteres.");
+        return;
+    }
+
+    try {
+        const temSenha = usuario.providerData.some(p => p.providerId === "password");
+        if (temSenha) {
+            await updatePassword(usuario, senha);
+        } else {
+            await linkWithCredential(usuario, EmailAuthProvider.credential(usuario.email, senha));
+        }
+        $("novaSenha").value = "";
+        mensagem("mensagemSenha", "Senha salva! Agora você também entra com e-mail e senha.", "ok");
+    } catch (erro) {
+        mensagem("mensagemSenha", traduzirErro(erro));
+    }
 });
