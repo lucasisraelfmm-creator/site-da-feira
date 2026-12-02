@@ -42,6 +42,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Redução e oxidação", "Reação e dissolução", "Energia e temperatura", "Radiação e oxigênio"],
                     correta: 0,
                     explicacao: "REDOX junta RED (redução) e OX (oxidação). As duas acontecem juntas sempre que há transferência de elétrons."
+                },
+                {
+                    pergunta: "Qual partícula tem carga positiva e fica no núcleo do átomo?",
+                    opcoes: ["Próton", "Elétron", "Nêutron", "Fóton"],
+                    correta: 0,
+                    explicacao: "O próton tem carga positiva e fica no núcleo, junto com os nêutrons (sem carga). O elétron, negativo, fica em volta."
+                },
+                {
+                    pergunta: "Um átomo neutro que PERDE um elétron vira:",
+                    opcoes: ["Um íon positivo (cátion)", "Um íon negativo (ânion)", "Um nêutron", "Uma molécula"],
+                    correta: 0,
+                    explicacao: "Perdendo um elétron (negativo), sobram mais prótons que elétrons e o átomo fica positivo: vira um cátion."
+                },
+                {
+                    pergunta: "Um átomo neutro que GANHA elétrons vira:",
+                    opcoes: ["Um íon negativo (ânion)", "Um íon positivo (cátion)", "Um próton", "Um gás nobre"],
+                    correta: 0,
+                    explicacao: "Ganhando elétrons, fica com mais cargas negativas que positivas: vira um ânion, como o Cl⁻."
                 }
             ]
         },
@@ -77,6 +95,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Agente oxidante", "Agente redutor", "Catalisador", "Solvente"],
                     correta: 1,
                     explicacao: "Quem oxida é o AGENTE REDUTOR, porque os elétrons que ele perde fazem a outra espécie reduzir. Parece invertido, mas é isso mesmo!"
+                },
+                {
+                    pergunta: "Na reação 2Mg + O₂ → 2MgO, o que acontece com o magnésio?",
+                    opcoes: ["Oxida: o NOX vai de 0 para +2", "Reduz: o NOX vai de 0 para −2", "O NOX não muda", "Ele vira oxigênio"],
+                    correta: 0,
+                    explicacao: "O magnésio começa sozinho (NOX 0) e no MgO fica com NOX +2. Perdeu 2 elétrons para o oxigênio: oxidou."
+                },
+                {
+                    pergunta: "Por que o ferro enferruja mais rápido em cidades de praia?",
+                    opcoes: ["Porque a umidade e o sal do ar aceleram a oxidação", "Porque o sol derrete o ferro", "Porque a areia pinta o metal", "Porque o vento esfria o ferro"],
+                    correta: 0,
+                    explicacao: "A água com sal conduz melhor a eletricidade e facilita a troca de elétrons, então o ferro oxida mais rápido."
+                },
+                {
+                    pergunta: "Na semirreação Fe²⁺ → Fe³⁺ + e⁻, o ferro:",
+                    opcoes: ["Oxidou, porque perdeu 1 elétron", "Reduziu, porque ganhou 1 elétron", "Não mudou nada", "Virou um ânion"],
+                    correta: 0,
+                    explicacao: "O ferro foi de +2 para +3 e soltou 1 elétron. NOX aumentou e perdeu elétron: oxidação."
                 }
             ]
         },
@@ -112,6 +148,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Acontecem juntas", "Nunca acontecem na mesma reação", "São a mesma coisa", "Não envolvem elétrons"],
                     correta: 0,
                     explicacao: "Os elétrons que uma espécie perde são recebidos por outra. Por isso oxidação e redução acontecem sempre ao mesmo tempo."
+                },
+                {
+                    pergunta: "Na reação Zn + Cu²⁺ → Zn²⁺ + Cu, quem sofre REDUÇÃO?",
+                    opcoes: ["O íon Cu²⁺", "O zinco (Zn)", "O íon Zn²⁺", "Ninguém"],
+                    correta: 0,
+                    explicacao: "O Cu²⁺ recebe os 2 elétrons que o zinco perdeu e vira cobre metálico (NOX de +2 para 0): ele reduziu."
+                },
+                {
+                    pergunta: "Na semirreação Ag⁺ + e⁻ → Ag, o que se forma?",
+                    opcoes: ["Prata metálica, com NOX 0", "Prata com NOX +2", "Gás oxigênio", "O íon Ag²⁺"],
+                    correta: 0,
+                    explicacao: "O íon prata recebeu 1 elétron e virou prata metálica. É assim que se faz prateação de objetos."
+                },
+                {
+                    pergunta: "Se o NOX de um elemento vai de +3 para 0 numa reação, ele:",
+                    opcoes: ["Sofreu redução", "Sofreu oxidação", "Não reagiu", "Perdeu prótons"],
+                    correta: 0,
+                    explicacao: "O NOX diminuiu, então o elemento ganhou elétrons: isso é redução."
                 }
             ]
         },
@@ -147,6 +201,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Porque podem ter metais tóxicos que contaminam o solo e a água", "Porque sempre explodem", "Porque são feitas de papel", "Não tem problema nenhum"],
                     correta: 0,
                     explicacao: "Muitas pilhas e baterias têm metais como chumbo, cádmio, mercúrio e lítio. O certo é levar a pontos de coleta."
+                },
+                {
+                    pergunta: "Em uma pilha, o polo onde acontece a REDUÇÃO se chama:",
+                    opcoes: ["Cátodo", "Ânodo", "Fio", "Interruptor"],
+                    correta: 0,
+                    explicacao: "No cátodo chegam os elétrons e acontece a redução. No ânodo saem os elétrons e acontece a oxidação."
+                },
+                {
+                    pergunta: "Em uma pilha ligada a uma lâmpada, por onde os elétrons andam?",
+                    opcoes: ["Pelo fio, do ânodo para o cátodo", "Pela ponte salina, do cátodo para o ânodo", "Pelo ar em volta da pilha", "Eles não se movem"],
+                    correta: 0,
+                    explicacao: "Os elétrons saem do ânodo (onde há oxidação), passam pelo fio acendendo a lâmpada e chegam ao cátodo."
+                },
+                {
+                    pergunta: "Qual metal leve é muito usado nas baterias de celular e de carro elétrico?",
+                    opcoes: ["Lítio", "Ouro", "Chumbo", "Mercúrio"],
+                    correta: 0,
+                    explicacao: "O lítio é o metal mais leve e perde elétrons com facilidade, ótimo para guardar muita energia em pouco peso."
                 }
             ]
         },
@@ -182,6 +254,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["+4", "−2", "+6", "+2"],
                     correta: 2,
                     explicacao: "Hidrogênios: 2 × (+1) = +2. Oxigênios: 4 × (−2) = −8. Para a soma dar zero: +2 + S − 8 = 0, então S = +6."
+                },
+                {
+                    pergunta: "Qual é o NOX do sódio (Na) no sal de cozinha, NaCl?",
+                    opcoes: ["+1", "−1", "0", "+2"],
+                    correta: 0,
+                    explicacao: "O sódio é um metal alcalino e sempre tem NOX +1 nos compostos. O cloro fica com −1, e a soma dá zero."
+                },
+                {
+                    pergunta: "Qual é o NOX do carbono no gás carbônico, CO₂?",
+                    opcoes: ["+4", "−4", "+2", "0"],
+                    correta: 0,
+                    explicacao: "Oxigênios: 2 × (−2) = −4. Para a soma dar zero, o carbono tem que ser +4."
+                },
+                {
+                    pergunta: "Na água oxigenada (H₂O₂), qual é o NOX do oxigênio?",
+                    opcoes: ["−1", "−2", "0", "+1"],
+                    correta: 0,
+                    explicacao: "É um peróxido: hidrogênios somam +2, então os 2 oxigênios somam −2, ou seja, −1 cada. É a exceção da regra do −2."
                 }
             ]
         },
@@ -217,6 +307,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Porque é um agente oxidante que quebra as moléculas coloridas", "Porque é um agente redutor", "Porque esfria o tecido", "Porque é só água com perfume"],
                     correta: 0,
                     explicacao: "O hipoclorito de sódio da água sanitária é um forte agente oxidante: ele tira elétrons das moléculas que dão cor à mancha e as destrói."
+                },
+                {
+                    pergunta: "Por que pingar limão na maçã cortada evita que ela escureça?",
+                    opcoes: ["A vitamina C do limão é antioxidante e reage com o oxigênio antes da fruta", "O limão esfria a fruta", "O limão pinta a fruta de branco", "O limão tira toda a água da fruta"],
+                    correta: 0,
+                    explicacao: "A vitamina C oxida no lugar das substâncias da maçã. Por isso ela é chamada de antioxidante."
+                },
+                {
+                    pergunta: "O bafômetro antigo descobria se a pessoa bebeu porque o álcool:",
+                    opcoes: ["Era oxidado e fazia um reagente mudar de cor", "Congelava dentro do aparelho", "Virava água pura", "Não reagia com nada"],
+                    correta: 0,
+                    explicacao: "O álcool do sopro era oxidado por um reagente laranja (dicromato), que reduzia e ficava verde. A mudança de cor mostrava o álcool."
+                },
+                {
+                    pergunta: "Quando a gasolina queima no motor do carro, ela:",
+                    opcoes: ["É oxidada pelo oxigênio do ar", "É reduzida pelo oxigênio", "Não participa de nenhuma reação", "Vira só água"],
+                    correta: 0,
+                    explicacao: "Toda combustão é uma reação REDOX: o combustível oxida e o oxigênio reduz, liberando energia."
                 }
             ]
         }
@@ -288,7 +396,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const botaoProximo = document.getElementById("proximaPergunta");
     const xpElemento = document.getElementById("xpMissao");
 
-    const perguntas = missoes[indice].perguntas;
+    // ============================================
+    // SORTEIO: cada vez que a missão abre, escolhe 5
+    // perguntas do banco, muda a ordem delas e muda a
+    // ordem das alternativas (a letra certa muda).
+    // ============================================
+    const PERGUNTAS_POR_RODADA = 5;
+
+    function embaralhar(lista) {
+        const copia = [...lista];
+        for (let i = copia.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copia[i], copia[j]] = [copia[j], copia[i]];
+        }
+        return copia;
+    }
+
+    const perguntas = embaralhar(missoes[indice].perguntas)
+        .slice(0, PERGUNTAS_POR_RODADA)
+        .map((p) => {
+            const ordem = embaralhar(p.opcoes.map((_, i) => i));
+            return {
+                ...p,
+                opcoes: ordem.map((i) => p.opcoes[i]),
+                correta: ordem.indexOf(p.correta)
+            };
+        });
 
     let atual = 0;
     let escolha = null;
