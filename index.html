@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="js/tema.js" defer></script>
     <script src="script.js" defer></script>
+    <script type="module" src="js/nuvem.js"></script>
 </head>
 
 <body>
@@ -54,6 +55,10 @@
     <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
     <symbol id="i-pergunta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.6" r=".9" class="cheio"/></symbol>
     <symbol id="i-eletron" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8"/></symbol>
+    <symbol id="i-nox" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M12 6.5v7M8.5 10h7M8.5 17h7"/></symbol>
+    <symbol id="i-folha" viewBox="0 0 24 24"><path d="M20.5 3.5C11 3.5 4.5 8 4.5 15c0 1.8.5 3.5 1.3 5 8.2-.2 14.7-5.6 14.7-16.5z"/><path d="M4 21c3-5.5 7-9 11.5-11.5"/></symbol>
+    <symbol id="i-seta-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.8 3.2 8.6 7.5 10 4.3-1.4 7.5-5.2 7.5-10v-6z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></symbol>
 </svg>
 
     <a class="pular-conteudo" href="#missoes">Pular para as missões</a>
@@ -83,6 +88,12 @@
         </div>
     </header>
 
+
+    <!-- AVISO DO ADM (aparece só quando o ADM escreve um aviso) -->
+    <div class="aviso-geral" id="avisoGeral" role="status" hidden>
+        <svg class="icone" aria-hidden="true"><use href="#i-lampada"/></svg>
+        <span id="avisoGeralTexto"></span>
+    </div>
 
     <main>
 
@@ -196,7 +207,7 @@
                         <svg class="icone missao-icone" aria-hidden="true"><use href="#i-atomo"/></svg>
                     </div>
                     <h3>O mundo dos elétrons</h3>
-                    <p class="missao-info">3 perguntas</p>
+                    <p class="missao-info">5 perguntas</p>
                     <a href="MISSOES/missao1.html" class="btn-missao">Iniciar missão</a>
                 </li>
 
@@ -207,7 +218,7 @@
                         <svg class="icone missao-icone" aria-hidden="true"><use href="#i-fogo"/></svg>
                     </div>
                     <h3>Perdendo elétrons</h3>
-                    <p class="missao-info">3 perguntas</p>
+                    <p class="missao-info">5 perguntas</p>
                     <a href="MISSOES/missao2.html" class="btn-missao">Bloqueada</a>
                 </li>
 
@@ -218,7 +229,7 @@
                         <svg class="icone missao-icone" aria-hidden="true"><use href="#i-ima"/></svg>
                     </div>
                     <h3>Recebendo elétrons</h3>
-                    <p class="missao-info">3 perguntas</p>
+                    <p class="missao-info">5 perguntas</p>
                     <a href="MISSOES/missao3.html" class="btn-missao">Bloqueada</a>
                 </li>
 
@@ -229,8 +240,30 @@
                         <svg class="icone missao-icone" aria-hidden="true"><use href="#i-bateria"/></svg>
                     </div>
                     <h3>REDOX na tecnologia</h3>
-                    <p class="missao-info">3 perguntas</p>
+                    <p class="missao-info">5 perguntas</p>
                     <a href="MISSOES/missao4.html" class="btn-missao">Bloqueada</a>
+                </li>
+
+                <li class="missao-card cor-nox bloqueada" data-missao="4">
+                    <div class="missao-elemento">
+                        <span class="elemento-numero">5</span>
+                        <span class="elemento-simbolo">Nx</span>
+                        <svg class="icone missao-icone" aria-hidden="true"><use href="#i-nox"/></svg>
+                    </div>
+                    <h3>Calculando o NOX</h3>
+                    <p class="missao-info">5 perguntas</p>
+                    <a href="MISSOES/missao5.html" class="btn-missao">Bloqueada</a>
+                </li>
+
+                <li class="missao-card cor-folha bloqueada" data-missao="5">
+                    <div class="missao-elemento">
+                        <span class="elemento-numero">6</span>
+                        <span class="elemento-simbolo">Dd</span>
+                        <svg class="icone missao-icone" aria-hidden="true"><use href="#i-folha"/></svg>
+                    </div>
+                    <h3>REDOX no dia a dia</h3>
+                    <p class="missao-info">5 perguntas</p>
+                    <a href="MISSOES/missao6.html" class="btn-missao">Bloqueada</a>
                 </li>
 
             </ol>
@@ -244,6 +277,7 @@
             <section id="ranking" class="bloco-ranking">
                 <div class="titulo-secao titulo-esquerda">
                     <h2><svg class="icone icone-titulo" aria-hidden="true"><use href="#i-podio"/></svg>Ranking</h2>
+                    <p class="ranking-total" id="totalJogadores">Carregando ranking...</p>
                 </div>
 
                 <div class="ranking-lista" id="listaRanking">
@@ -340,6 +374,67 @@
 
             </div>
 
+            <div class="topicos">
+
+                <details class="topico">
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-nox"/></svg> Como descobrir o NOX <svg class="icone topico-seta" aria-hidden="true"><use href="#i-seta-baixo"/></svg></summary>
+                    <div class="topico-corpo">
+                        <p>O NOX (número de oxidação) mostra a "carga" que cada átomo tem numa substância. Algumas regras resolvem quase tudo:</p>
+                        <ul>
+                            <li><strong>Substância simples</strong> (O₂, Fe, Cl₂): NOX = 0.</li>
+                            <li><strong>Íon de um átomo só</strong> (Na⁺, Cl⁻, Fe³⁺): NOX = carga do íon.</li>
+                            <li><strong>Hidrogênio</strong>: +1 (só −1 nos hidretos metálicos, como NaH).</li>
+                            <li><strong>Oxigênio</strong>: −2 (só −1 nos peróxidos, como H₂O₂).</li>
+                            <li><strong>Metais alcalinos</strong> (Li, Na, K): +1. <strong>Alcalino-terrosos</strong> (Mg, Ca): +2.</li>
+                            <li><strong>Soma</strong>: numa substância neutra, a soma dos NOX é 0. Num íon, é igual à carga.</li>
+                        </ul>
+                        <p class="topico-exemplo">Exemplo: no H₂SO₄ → 2(+1) + S + 4(−2) = 0 → <strong>S = +6</strong></p>
+                    </div>
+                </details>
+
+                <details class="topico">
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-escudo"/></svg> Agente oxidante e agente redutor <svg class="icone topico-seta" aria-hidden="true"><use href="#i-seta-baixo"/></svg></summary>
+                    <div class="topico-corpo">
+                        <p>Os nomes parecem trocados, mas fazem sentido: cada um "causa" o processo no outro.</p>
+                        <ul>
+                            <li><strong>Agente redutor</strong>: é quem <strong>oxida</strong>. Ele entrega elétrons e faz o outro reduzir.</li>
+                            <li><strong>Agente oxidante</strong>: é quem <strong>reduz</strong>. Ele puxa elétrons e faz o outro oxidar.</li>
+                        </ul>
+                        <p class="topico-exemplo">Zn + Cu²⁺ → Zn²⁺ + Cu: o zinco é o agente redutor e o Cu²⁺ é o agente oxidante.</p>
+                    </div>
+                </details>
+
+                <details class="topico">
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-bateria"/></svg> Como funciona uma pilha <svg class="icone topico-seta" aria-hidden="true"><use href="#i-seta-baixo"/></svg></summary>
+                    <div class="topico-corpo">
+                        <p>Na pilha de Daniell, uma placa de zinco e uma de cobre ficam em soluções separadas, ligadas por um fio e por uma ponte salina.</p>
+                        <ul>
+                            <li><strong>Ânodo (zinco)</strong>: o zinco oxida, Zn → Zn²⁺ + 2e⁻. A placa vai sendo gasta.</li>
+                            <li><strong>Cátodo (cobre)</strong>: o Cu²⁺ reduz, Cu²⁺ + 2e⁻ → Cu. A placa ganha cobre.</li>
+                            <li>Os <strong>elétrons andam pelo fio</strong> do ânodo para o cátodo, e é essa corrente que acende a lâmpada.</li>
+                            <li>A <strong>ponte salina</strong> equilibra as cargas para a pilha não parar.</li>
+                        </ul>
+                        <p class="topico-exemplo">Dica: ânodo e oxidação começam com vogal; cátodo e redução, com consoante.</p>
+                    </div>
+                </details>
+
+                <details class="topico">
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-folha"/></svg> REDOX no seu dia a dia <svg class="icone topico-seta" aria-hidden="true"><use href="#i-seta-baixo"/></svg></summary>
+                    <div class="topico-corpo">
+                        <ul>
+                            <li><strong>Ferrugem</strong>: o ferro oxida com oxigênio e umidade.</li>
+                            <li><strong>Galvanização</strong>: o zinco cobre o ferro e oxida no lugar dele.</li>
+                            <li><strong>Maçã escurecendo</strong>: substâncias da fruta oxidam com o ar.</li>
+                            <li><strong>Fotossíntese</strong>: a planta reduz CO₂ em glicose e oxida a água em O₂.</li>
+                            <li><strong>Respiração</strong>: suas células oxidam a glicose para gerar energia.</li>
+                            <li><strong>Água sanitária</strong>: um agente oxidante que destrói as moléculas das manchas.</li>
+                            <li><strong>Baterias</strong>: celular, notebook e carro elétrico funcionam com REDOX.</li>
+                        </ul>
+                    </div>
+                </details>
+
+            </div>
+
         </section>
 
     </main>
@@ -352,6 +447,7 @@
             <span class="logo-nome">REDOX Quest</span>
         </a>
         <p>Projeto educativo sobre oxidação e redução.</p>
+        <a href="admin.html" class="link-adm"><svg class="icone" aria-hidden="true"><use href="#i-escudo"/></svg> Área ADM</a>
     </footer>
 
 

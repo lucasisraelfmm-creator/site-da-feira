@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="../style.css">
     <script src="../js/tema.js" defer></script>
     <script src="../js/missao.js" defer></script>
+    <script type="module" src="../js/nuvem.js"></script>
 </head>
 <body data-missao="3" class="cor-tec">
 
@@ -35,6 +36,8 @@
     <symbol id="i-bateria" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2.2"/><path d="M22 10.5v3"/><path d="M11.8 9.2 9.4 12.3h3.2l-2.4 3"/></symbol>
     <symbol id="i-pergunta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.6" r=".9" class="cheio"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.8 4.8L19.5 7"/></symbol>
+    <symbol id="i-nox" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M12 6.5v7M8.5 10h7M8.5 17h7"/></symbol>
+    <symbol id="i-folha" viewBox="0 0 24 24"><path d="M20.5 3.5C11 3.5 4.5 8 4.5 15c0 1.8.5 3.5 1.3 5 8.2-.2 14.7-5.6 14.7-16.5z"/><path d="M4 21c3-5.5 7-9 11.5-11.5"/></symbol>
 </svg>
 
 <header class="cabecalho">
@@ -63,7 +66,7 @@
             <svg class="icone missao-icone" aria-hidden="true"><use href="#i-bateria"/></svg>
         </div>
         <div>
-            <span class="etiqueta">Missão 4 de 4: Tecnologia</span>
+            <span class="etiqueta">Missão 4 de 6: Tecnologia</span>
             <h1>REDOX na tecnologia</h1>
             <p>Descubra como as reações químicas alimentam o celular e o notebook.</p>
         </div>
@@ -71,7 +74,7 @@
 
     <section class="quiz-caixa">
         <div class="quiz-progresso">
-            <span id="numeroPergunta">Questão 1 de 3</span>
+            <span id="numeroPergunta">Questão 1 de 5</span>
             <span id="progressoTexto">0%</span>
         </div>
         <div class="barra-progresso"><div id="progressoQuiz"></div></div>

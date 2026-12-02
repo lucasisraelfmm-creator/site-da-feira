@@ -76,6 +76,10 @@
    2. BASE
 ========================================= */
 
+[hidden] {
+    display: none !important;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -2230,4 +2234,727 @@ symbol .cheio {
     .missao-elemento .missao-icone { width: 30px; height: 30px; }
     .cabecalho-missao .missao-elemento { height: 70px; }
     .cabecalho-missao .missao-elemento .missao-icone { width: 34px; height: 34px; }
+}
+
+
+/* =========================================
+   18. MISSÕES 5 E 6 + TÓPICOS DO "APRENDA"
+========================================= */
+
+:root {
+    --nox: #6a48d6;
+    --nox-claro: #e9e3fb;
+    --folha: #3d8b2f;
+    --folha-claro: #e1f1d8;
+}
+
+:root[data-theme="dark"] {
+    --nox: #ab92ff;
+    --nox-claro: #2a2148;
+    --folha: #7bd36a;
+    --folha-claro: #1b3317;
+}
+
+.cor-nox   { --c: var(--nox);   --c-claro: var(--nox-claro);   --c-texto: var(--nox); }
+.cor-folha { --c: var(--folha); --c-claro: var(--folha-claro); --c-texto: var(--folha); }
+
+/* 6 missões: 3 por linha no computador */
+.trilha-missoes {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.trilha-missoes::before {
+    display: none;
+}
+
+@media (max-width: 1040px) {
+    .trilha-missoes { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+    .trilha-missoes { grid-template-columns: 1fr; }
+}
+
+/* Tópicos que abrem e fecham */
+.topicos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+    align-items: start;
+}
+
+.topico {
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio);
+    overflow: hidden;
+}
+
+.topico summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 16px 18px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.topico summary::-webkit-details-marker {
+    display: none;
+}
+
+.topico summary > .icone:first-child {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+
+    background: var(--eletron-claro);
+    border: 2px solid var(--tinta);
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+.topico-seta {
+    margin-left: auto;
+    transition: transform 0.25s;
+}
+
+.topico[open] .topico-seta {
+    transform: rotate(180deg);
+}
+
+.topico[open] summary {
+    border-bottom: 2px dashed var(--linha);
+}
+
+.topico-corpo {
+    padding: 16px 20px 20px;
+    color: var(--tinta-suave);
+}
+
+.topico-corpo ul {
+    margin: 10px 0 0 20px;
+    display: grid;
+    gap: 6px;
+}
+
+.topico-corpo strong {
+    color: var(--tinta);
+}
+
+.topico-exemplo {
+    margin-top: 14px;
+    padding: 10px 14px;
+
+    background: var(--fundo);
+    border-left: 4px solid var(--eletron);
+    border-radius: 8px;
+
+    color: var(--tinta);
+}
+
+@media (max-width: 720px) {
+    .topicos {
+        grid-template-columns: 1fr;
+    }
+
+    .topico summary {
+        font-size: 15px;
+        padding: 14px;
+    }
+}
+
+
+/* =========================================
+   19. AVISO DO ADM, RANKING AO VIVO E LINK ADM
+========================================= */
+
+.aviso-geral {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 20px;
+
+    background: var(--eletron);
+    color: #14212b;
+    border-bottom: 2px solid var(--tinta);
+
+    font-weight: 700;
+    text-align: center;
+}
+
+.aviso-geral[hidden] {
+    display: none;
+}
+
+.aviso-geral .icone {
+    width: 22px;
+    height: 22px;
+}
+
+.ranking-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    color: var(--tinta-suave);
+    font-weight: 700;
+}
+
+.ranking-total::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--tec);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--tec) 25%, transparent);
+    animation: pisca 1.6s ease-in-out infinite;
+}
+
+@keyframes pisca {
+    50% { opacity: 0.35; }
+}
+
+.ranking-vazio {
+    padding: 22px;
+    color: var(--tinta-suave);
+    text-align: center;
+}
+
+.ranking-item.ranking-separado {
+    border-top: 2px dashed var(--linha);
+}
+
+#ranking[hidden] {
+    display: none;
+}
+
+.link-adm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--tinta-suave);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link-adm:hover {
+    color: var(--tinta);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   20. PÁGINA ADM
+========================================= */
+
+.adm {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 40px 24px 0;
+}
+
+.adm-cartao {
+    padding: 26px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio);
+}
+
+.adm-cartao h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 18px;
+}
+
+.adm-h2-espaco {
+    margin-top: 26px;
+}
+
+.adm-sub {
+    color: var(--tinta-suave);
+    margin-bottom: 14px;
+}
+
+.adm-login {
+    max-width: 440px;
+    margin: 20px auto 0;
+    box-shadow: 8px 8px 0 var(--tinta);
+    text-align: center;
+}
+
+.adm-login h1 {
+    font-size: 28px;
+    margin: 14px 0 6px;
+}
+
+.adm-selo {
+    display: inline-grid;
+    place-items: center;
+
+    width: 64px;
+    height: 64px;
+
+    background: var(--eletron);
+    color: #14212b;
+    border: 2px solid var(--tinta);
+    border-radius: 18px;
+}
+
+.adm-selo .icone {
+    width: 32px;
+    height: 32px;
+}
+
+.adm-selo-erro {
+    background: var(--erro-claro);
+    color: var(--erro);
+}
+
+.botao-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+
+    font-weight: 700;
+}
+
+.botao-google:hover {
+    background: var(--fundo);
+}
+
+.logo-google {
+    width: 20px;
+    height: 20px;
+}
+
+.adm-ou {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--tinta-suave);
+    font-size: 14px;
+}
+
+.adm-ou::before,
+.adm-ou::after {
+    content: "";
+    flex: 1;
+    border-top: 2px dashed var(--linha);
+}
+
+.adm-form {
+    text-align: left;
+}
+
+.adm-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.adm-form input,
+.adm textarea,
+.adm input[type="number"],
+.adm input[type="text"],
+.adm input[type="search"],
+.adm select {
+    width: 100%;
+    padding: 11px 13px;
+
+    background: var(--fundo);
+    border: 2px solid var(--tinta);
+    border-radius: 10px;
+}
+
+.adm-form input {
+    margin-bottom: 14px;
+}
+
+.adm-form .botao-principal {
+    width: 100%;
+}
+
+.adm-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.link-botao {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.adm-mensagem {
+    margin-top: 14px;
+    font-weight: 700;
+    color: var(--erro);
+}
+
+.adm-mensagem[data-tipo="ok"] {
+    color: var(--tec);
+}
+
+.adm-mensagem:empty {
+    display: none;
+}
+
+#telaVerificar .botao-principal {
+    width: 100%;
+    margin: 6px 0 12px;
+}
+
+/* Painel */
+.adm-topo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.adm-topo h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 900;
+}
+
+.adm-numeros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.adm-numero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 12px;
+
+    padding: 16px 18px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio);
+}
+
+.adm-numero .icone {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+
+    background: var(--eletron-claro);
+    border: 2px solid var(--tinta);
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+.adm-numero strong {
+    font-family: var(--fonte-titulo);
+    font-size: 24px;
+    line-height: 1.1;
+}
+
+.adm-numero span {
+    color: var(--tinta-suave);
+    font-size: 14px;
+}
+
+.adm-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.adm-botoes,
+.adm-linha {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.adm-linha input {
+    flex: 1;
+    min-width: 0;
+}
+
+.adm-quebra {
+    flex-wrap: wrap;
+}
+
+.adm-chave {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.adm-chave input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--tec);
+}
+
+.adm-perigo-titulo {
+    color: var(--erro);
+}
+
+.botao-perigo {
+    padding: 11px 16px;
+
+    background: var(--erro-claro);
+    color: var(--erro);
+    border: 2px solid var(--erro);
+    border-radius: 10px;
+
+    font-weight: 700;
+}
+
+.botao-perigo:hover {
+    background: var(--erro);
+    color: #ffffff;
+}
+
+.botao-perigo[data-armado="1"] {
+    background: var(--erro);
+    color: #ffffff;
+}
+
+.adm .botao-secundario {
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+.adm .botao-principal {
+    padding: 11px 18px;
+    font-size: 14px;
+}
+
+/* Lista de jogadores */
+.adm-lista-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.adm-filtros {
+    display: flex;
+    gap: 10px;
+}
+
+.adm-filtros input {
+    width: 220px;
+}
+
+.adm-filtros select {
+    width: auto;
+}
+
+.adm-lista {
+    display: grid;
+    gap: 10px;
+}
+
+.adm-vazio {
+    padding: 20px;
+    color: var(--tinta-suave);
+    text-align: center;
+}
+
+.adm-jogador {
+    border: 2px solid var(--linha);
+    border-radius: 12px;
+    background: var(--fundo);
+}
+
+.adm-jogador[open] {
+    border-color: var(--tinta);
+}
+
+.adm-jogador.bloqueado {
+    border-style: dashed;
+    opacity: 0.8;
+}
+
+.adm-jogador summary {
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto 20px;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 14px;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.adm-jogador summary::-webkit-details-marker {
+    display: none;
+}
+
+.adm-avatar {
+    font-size: 26px;
+}
+
+.adm-nome {
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.adm-nome small {
+    color: var(--erro);
+    font-weight: 700;
+}
+
+.adm-info {
+    color: var(--tinta-suave);
+    font-size: 14px;
+}
+
+.adm-xp {
+    font-family: var(--fonte-titulo);
+    font-size: 16px;
+}
+
+.adm-jogador[open] .topico-seta {
+    transform: rotate(180deg);
+}
+
+.adm-acoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+
+    padding: 16px;
+    border-top: 2px dashed var(--linha);
+}
+
+.adm-rotulo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.adm-pontos button {
+    flex: 1;
+    padding: 9px 0;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 10px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.adm-pontos button:hover {
+    background: var(--eletron-claro);
+}
+
+.adm-detalhe {
+    margin-top: 10px;
+    color: var(--tinta-suave);
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .adm-numeros {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .adm-grade,
+    .adm-acoes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .adm {
+        padding: 24px 16px 0;
+    }
+
+    .adm-cartao {
+        padding: 18px;
+    }
+
+    .adm-login {
+        box-shadow: 5px 5px 0 var(--tinta);
+    }
+
+    .adm-numero strong {
+        font-size: 20px;
+    }
+
+    .adm-filtros {
+        width: 100%;
+    }
+
+    .adm-filtros input {
+        flex: 1;
+        width: auto;
+    }
+
+    .adm-jogador summary {
+        grid-template-columns: 34px 1fr auto 18px;
+    }
+
+    .adm-info {
+        grid-column: 2 / 4;
+        grid-row: 2;
+        font-size: 13px;
+    }
+
+    .adm-jogador summary .topico-seta {
+        grid-row: 1;
+        grid-column: 4;
+    }
+
+    .adm-avatar {
+        grid-row: span 2;
+    }
 }

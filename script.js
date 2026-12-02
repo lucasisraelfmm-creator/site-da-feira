@@ -5,6 +5,7 @@
 
 const CHAVE_DADOS = "redoxQuestDados";
 const CHAVE_TEMA = "redoxTema";
+const TOTAL_MISSOES = 6;
 
 // Seleciona elementos do HTML
 const $ = (id) => document.getElementById(id);
@@ -55,6 +56,8 @@ let dados = carregarDados();
 
 function salvarDados() {
     localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
+    // avisa o js/nuvem.js para mandar para o banco de dados
+    window.dispatchEvent(new Event("redox:salvo"));
 }
 
 
@@ -171,9 +174,9 @@ modal.addEventListener("click", (evento) => {
 // ============================================
 
 function calcularNivel(xp) {
-    if (xp >= 300) return 5;
-    if (xp >= 200) return 4;
-    if (xp >= 120) return 3;
+    if (xp >= 400) return 5;
+    if (xp >= 260) return 4;
+    if (xp >= 140) return 3;
     if (xp >= 50) return 2;
 
     return 1;
@@ -224,10 +227,10 @@ function atualizarPainel() {
     const concluidas = dados.missoesConcluidas.length;
 
     $("textoProgresso").textContent =
-        `${concluidas} de 4 missões`;
+        `${concluidas} de ${TOTAL_MISSOES} missões`;
 
     $("barraProgresso").style.width =
-        `${(concluidas / 4) * 100}%`;
+        `${(concluidas / TOTAL_MISSOES) * 100}%`;
 
     $("botaoPerfil").innerHTML =
         `<svg class="icone" aria-hidden="true"><use href="#i-usuario"/></svg> ` +
@@ -385,7 +388,7 @@ function verificarMedalhas() {
         novasMedalhas.push("dez_acertos");
     }
 
-    if (dados.missoesConcluidas.length >= 4) {
+    if (dados.missoesConcluidas.length >= TOTAL_MISSOES) {
         novasMedalhas.push("todas_missoes");
     }
 
@@ -436,58 +439,60 @@ function atualizarMedalhas() {
 // RANKING
 // ============================================
 
+// Lista que vem do banco de dados (null = ainda sem internet)
+let rankingNuvem = null;
+let meuIdNuvem = null;
+
 function atualizarRanking() {
     const lista = $("listaRanking");
 
     if (!lista) return;
 
-    const jogadores = [
-        { nome: "Ana", xp: 250, avatar: "👩‍🔬" },
-        { nome: "Lucas", xp: 180, avatar: "👨‍🔬" },
-        { nome: "Marina", xp: 150, avatar: "🧑‍🔬" },
-        { nome: "Pedro", xp: 120, avatar: "🤖" },
-        { nome: "Julia", xp: 90, avatar: "🧪" }
-    ];
+    let jogadores;
 
-    // Atualiza a pontuação do jogador atual
-    if (dados.perfil) {
-        const existente = jogadores.find(
-            jogador => jogador.nome.toLowerCase() ===
-                dados.perfil.nome.toLowerCase()
-        );
-
-        if (existente) {
-            existente.xp = dados.xp;
-            existente.avatar = dados.perfil.avatar;
-        } else {
-            jogadores.push({
-                nome: dados.perfil.nome,
-                xp: dados.xp,
-                avatar: dados.perfil.avatar
-            });
-        }
+    if (rankingNuvem) {
+        // Ranking de verdade: todo mundo que jogou
+        jogadores = rankingNuvem.map(j => ({
+            nome: j.nome, xp: j.xp, avatar: j.avatar,
+            eu: j.id === meuIdNuvem
+        }));
+    } else {
+        // Sem internet: mostra só quem joga neste aparelho
+        jogadores = dados.perfil
+            ? [{ nome: dados.perfil.nome, xp: dados.xp, avatar: dados.perfil.avatar, eu: true }]
+            : [];
     }
 
     jogadores.sort((a, b) => b.xp - a.xp);
 
     lista.innerHTML = "";
 
-    jogadores.forEach((jogador, indice) => {
-        const item = document.createElement("div");
+    if (jogadores.length === 0) {
+        const vazio = document.createElement("p");
+        vazio.className = "ranking-vazio";
+        vazio.textContent = "Ninguém jogou ainda. Crie seu perfil e seja o primeiro!";
+        lista.appendChild(vazio);
+        return;
+    }
 
+    // Mostra os 10 primeiros e, se você estiver mais abaixo, sua posição
+    const minhaPosicao = jogadores.findIndex(j => j.eu);
+    const mostrar = jogadores
+        .map((j, i) => ({ ...j, posicao: i }))
+        .filter(j => j.posicao < 10 || j.eu);
+
+    mostrar.forEach((jogador) => {
+        const indice = jogador.posicao;
+        const item = document.createElement("div");
         item.className = "ranking-item";
 
-        if (
-            dados.perfil &&
-            jogador.nome === dados.perfil.nome
-        ) {
-            item.classList.add("jogador-atual");
-        }
+        if (jogador.eu) item.classList.add("jogador-atual");
+        if (indice < 3) item.classList.add(`podio-${indice + 1}`);
+        if (indice >= 10 && minhaPosicao >= 10) item.classList.add("ranking-separado");
 
         const posicao = document.createElement("span");
         posicao.className = "ranking-posicao";
         posicao.textContent = `${indice + 1}º`;
-        if (indice < 3) item.classList.add(`podio-${indice + 1}`);
 
         const avatar = document.createElement("span");
         avatar.className = "ranking-avatar";
@@ -504,7 +509,56 @@ function atualizarRanking() {
         item.append(posicao, avatar, nome, pontos);
         lista.appendChild(item);
     });
+
+    const total = $("totalJogadores");
+    if (total) {
+        total.textContent = rankingNuvem
+            ? `${jogadores.length} ${jogadores.length === 1 ? "jogador" : "jogadores"} ao vivo`
+            : "Sem internet: mostrando só este aparelho";
+    }
 }
+
+
+// ============================================
+// BANCO DE DADOS (eventos do js/nuvem.js)
+// ============================================
+
+window.addEventListener("redox:ranking", (evento) => {
+    rankingNuvem = evento.detail.jogadores;
+    meuIdNuvem = evento.detail.meuId;
+    atualizarRanking();
+});
+
+// O ADM mudou alguma coisa no seu perfil
+window.addEventListener("redox:atualizado", () => {
+    dados = carregarDados();
+    atualizarPagina();
+});
+
+// O ADM removeu o seu perfil
+window.addEventListener("redox:removido", () => {
+    dados = carregarDados();
+    atualizarPagina();
+    mostrarNotificacao("Seu perfil foi removido. Crie um novo para jogar.");
+    abrirModal();
+});
+
+// Aviso geral e ranking ligado/desligado (definidos pelo ADM)
+window.addEventListener("redox:config", (evento) => {
+    const config = evento.detail || {};
+
+    const faixa = $("avisoGeral");
+    if (faixa) {
+        const texto = (config.aviso || "").trim();
+        faixa.hidden = !texto;
+        $("avisoGeralTexto").textContent = texto;
+    }
+
+    const ranking = $("ranking");
+    if (ranking) {
+        ranking.hidden = config.rankingVisivel === false;
+    }
+});
 
 
 // ============================================

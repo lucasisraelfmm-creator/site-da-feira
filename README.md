@@ -2,4 +2,11 @@
 
 Jogo de quiz sobre oxidação e redução, feito para a feira do IFMT (4º Informática).
 
-Abra o `index.html` no navegador ou acesse pelo GitHub Pages.
+- Site: https://lucasisraelfmm-creator.github.io/site-da-feira/
+- Área ADM: https://lucasisraelfmm-creator.github.io/site-da-feira/admin.html
+
+## Onde mexer
+- Perguntas das missões: `js/missao.js` (lista `missoes`)
+- Visual: `style.css`
+- Banco de dados (Firebase): `js/nuvem.js` e `js/firebase-config.js`
+- E-mails de ADM: `js/firebase-config.js` **e** as regras do Firestore no console do Firebase
