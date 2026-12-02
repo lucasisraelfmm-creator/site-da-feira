@@ -1192,11 +1192,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const xpElemento = document.getElementById("xpMissao");
 
     // ============================================
-    // SORTEIO: cada vez que a missão abre, escolhe 8
+    // SORTEIO: cada vez que a missão abre, usa as 30
     // perguntas do banco, muda a ordem delas e muda a
     // ordem das alternativas (a letra certa muda).
     // ============================================
-    const PERGUNTAS_POR_RODADA = 8;
+    const PERGUNTAS_POR_RODADA = 30;   // todas as perguntas da missão
 
     function embaralhar(lista) {
         const copia = [...lista];
@@ -1290,7 +1290,7 @@ document.addEventListener("DOMContentLoaded", () => {
         botaoProximo.disabled = true;
         botaoProximo.textContent = "Escolha uma resposta";
 
-        numeroElemento.textContent = `Questão ${atual + 1} de ${perguntas.length} · sorteadas de ${missoes[indice].perguntas.length}`;
+        numeroElemento.textContent = `Questão ${atual + 1} de ${perguntas.length}`;
 
         const progresso = Math.round((atual / perguntas.length) * 100);
         porcentagemElemento.textContent = `${progresso}%`;
