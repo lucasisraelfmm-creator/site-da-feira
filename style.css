@@ -2967,3 +2967,435 @@ symbol .cheio {
 .adm-senha form {
     max-width: 560px;
 }
+
+
+/* =========================================
+   15. LABORATÓRIO: PILHA DE DANIELL
+   (experimento.html + js/experimento.js)
+========================================= */
+
+.pagina-lab {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 40px 24px 0;
+}
+
+.lab-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.lab-bancada,
+.lab-painel {
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 var(--red);
+}
+
+.lab-bancada {
+    padding: 18px 18px 14px;
+    transition: box-shadow 0.4s;
+}
+
+.lab-bancada.acesa {
+    box-shadow: 8px 8px 0 var(--eletron);
+}
+
+.lab-cena {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 72vh;
+    margin: 0 auto;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.lab-dica {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--superficie-2);
+    color: var(--tinta-suave);
+    font-weight: 700;
+    text-align: center;
+}
+
+.lab-bancada.acesa .lab-dica {
+    background: var(--eletron-claro);
+    color: var(--tinta);
+}
+
+/* Peças do desenho */
+.lab-fio {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lab-bequer {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.lab-solucao-zn { fill: #c9d6dc; opacity: 0.75; }
+.lab-solucao-cu { fill: #3f86e0; opacity: 0.7; }
+:root[data-theme="dark"] .lab-solucao-zn { fill: #5b6b75; }
+:root[data-theme="dark"] .lab-solucao-cu { fill: #2f6fc7; }
+
+.lab-placa-zn { fill: #9aa6ae; stroke: var(--tinta); stroke-width: 2.5; }
+.lab-placa-cu { fill: #c8743a; stroke: var(--tinta); stroke-width: 2.5; }
+
+.lab-placa-texto {
+    font-family: var(--fonte-titulo);
+    font-size: 13px;
+    font-weight: 900;
+    fill: #14212b;
+    writing-mode: initial;
+}
+
+.lab-rotulo {
+    font-family: var(--fonte-titulo);
+    font-size: 14px;
+    font-weight: 700;
+    fill: #14212b;
+}
+
+:root[data-theme="dark"] .lab-rotulo { fill: #ffffff; }
+
+.lab-mesa {
+    stroke: var(--linha);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+/* Lâmpada */
+.lab-vidro {
+    fill: var(--superficie-2);
+    stroke: var(--tinta);
+    stroke-width: 3.5;
+    transition: fill 0.4s;
+}
+
+.lab-filamento {
+    fill: none;
+    stroke: var(--tinta-suave);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    transition: stroke 0.4s;
+}
+
+.lab-rosca { fill: var(--linha); stroke: var(--tinta); stroke-width: 3; }
+.lab-rosca-linha { stroke: var(--tinta); stroke-width: 2; }
+
+.lab-brilho {
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+.lab-bancada.acesa .lab-vidro { fill: #ffe680; }
+.lab-bancada.acesa .lab-filamento { stroke: #e07b00; }
+.lab-bancada.acesa .lab-brilho {
+    opacity: 1;
+    animation: lab-pulsar 2.4s ease-in-out infinite;
+}
+
+@keyframes lab-pulsar {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+}
+
+/* Voltímetro */
+.lab-voltimetro rect {
+    fill: #14212b;
+    stroke: var(--tinta);
+    stroke-width: 2.5;
+}
+
+.lab-voltimetro text {
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    font-weight: 700;
+    fill: #7dff9b;
+}
+
+/* Polos */
+.lab-polos { opacity: 0; transition: opacity 0.5s; }
+.lab-bancada.acesa .lab-polos { opacity: 1; }
+
+.lab-polo {
+    font-family: var(--fonte-titulo);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.lab-polo-ox { fill: var(--ox); }
+.lab-polo-red { fill: var(--red); }
+
+/* Encaixe e bandeja */
+.lab-encaixe {
+    fill: none;
+    stroke: var(--eletron);
+    stroke-width: 30;
+    stroke-dasharray: 10 9;
+    stroke-linecap: round;
+    opacity: 0.55;
+    animation: lab-piscar 1.6s ease-in-out infinite;
+}
+
+.lab-bancada.perto .lab-encaixe {
+    opacity: 1;
+    stroke: var(--tec);
+}
+
+.lab-bancada.acesa .lab-encaixe { display: none; }
+
+@keyframes lab-piscar {
+    50% { opacity: 0.2; }
+}
+
+.lab-bandeja {
+    fill: var(--superficie-2);
+    stroke: var(--linha);
+    stroke-width: 2.5;
+    stroke-dasharray: 8 6;
+}
+
+.lab-bandeja-texto {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--tinta-suave);
+}
+
+.lab-bancada.acesa .lab-bandeja-texto { opacity: 0; }
+
+/* Ponte salina */
+.lab-ponte {
+    cursor: grab;
+    touch-action: none;
+    outline: none;
+}
+
+.lab-ponte.arrastando { cursor: grabbing; }
+
+.lab-ponte-borda {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 30;
+    stroke-linecap: round;
+}
+
+.lab-ponte-gel {
+    fill: none;
+    stroke: #f4f1e6;
+    stroke-width: 22;
+    stroke-linecap: round;
+}
+
+.lab-ponte:focus-visible .lab-ponte-borda { stroke: var(--ox); }
+
+.lab-ponte.arrastando .lab-ponte-borda {
+    filter: drop-shadow(5px 6px 0 rgba(0, 0, 0, 0.25));
+}
+
+.lab-algodao { fill: #ffffff; stroke: var(--tinta); stroke-width: 2; }
+
+.lab-ponte-texto {
+    font-family: var(--fonte-titulo);
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--tinta-suave);
+    pointer-events: none;
+}
+
+/* Partículas */
+.lab-eletron circle {
+    fill: var(--eletron);
+    stroke: #14212b;
+    stroke-width: 2;
+}
+
+.lab-eletron text,
+.lab-ion text {
+    font-size: 10px;
+    font-weight: 700;
+    fill: #14212b;
+    pointer-events: none;
+}
+
+.lab-ion { pointer-events: none; }
+.lab-ion circle { stroke: #14212b; stroke-width: 1.5; }
+.lab-ion-k circle { fill: #9fd7ff; }
+.lab-ion-no3 circle { fill: #ffb48a; }
+.lab-ion-no3 text { font-size: 8px; }
+
+/* Painel lateral */
+.lab-painel {
+    padding: 26px;
+    box-shadow: 8px 8px 0 var(--tinta);
+}
+
+.lab-painel h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.lab-checklist {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.lab-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--tinta-suave);
+}
+
+.lab-marca {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border: 2px solid var(--linha);
+    border-radius: 9px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.lab-marca .icone {
+    width: 18px;
+    height: 18px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.lab-checklist li.feito { color: var(--tinta); }
+.lab-checklist li.feito .lab-marca {
+    background: var(--tec);
+    border-color: var(--tinta);
+    color: #ffffff;
+}
+.lab-checklist li.feito .lab-marca .icone { opacity: 1; }
+
+.lab-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.lab-botoes button { flex: 1 1 auto; }
+
+.lab-explicacao {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 2px dashed var(--linha);
+    animation: lab-surgir 0.5s ease-out;
+}
+
+@keyframes lab-surgir {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+.lab-explicacao h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.lab-semi {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+.lab-semi span { color: var(--tinta-suave); }
+.lab-semi-ox { background: var(--ox-claro); }
+.lab-semi-ox .icone { color: var(--ox); }
+.lab-semi-red { background: var(--red-claro); }
+.lab-semi-red .icone { color: var(--red); }
+
+.lab-explicacao ul {
+    margin: 14px 0 14px 20px;
+    display: grid;
+    gap: 6px;
+}
+
+.lab-equacao {
+    font-family: var(--fonte-titulo);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+    background: var(--eletron-claro);
+    text-align: center;
+}
+
+.lab-desafio {
+    margin-top: 12px;
+    color: var(--tinta-suave);
+    font-weight: 700;
+}
+
+/* Chamada para o laboratório na página inicial */
+.chamada-lab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 28px 30px;
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 var(--eletron);
+}
+
+.chamada-lab-texto {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.chamada-lab-texto > .icone {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: var(--eletron);
+}
+
+.chamada-lab h2 {
+    font-size: clamp(20px, 2.6vw, 26px);
+    margin-bottom: 4px;
+}
+
+.chamada-lab p { color: var(--tinta-suave); }
+
+@media (max-width: 900px) {
+    .lab-grade { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+    .pagina-lab { padding: 24px 16px 0; }
+    .lab-bancada { padding: 10px 8px; }
+    .lab-painel { padding: 20px; }
+}
+
+.lab-ponte-pega { fill: transparent; }
+.lab-bancada.acesa .lab-ponte-pega { cursor: pointer; }
