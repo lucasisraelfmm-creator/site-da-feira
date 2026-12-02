@@ -1,0 +1,1978 @@
+/* =========================================================
+   REDOX QUEST — CSS PRINCIPAL
+   Ideia visual: um laboratório de química.
+   - Missões e medalhas parecem elementos da tabela periódica.
+   - Oxidação = cor de ferrugem (o ferro oxidado).
+   - Redução  = azul do sulfato de cobre.
+   - Elétron  = amarelo.
+   - Botões e caixas importantes têm uma "sombra dura",
+     como um adesivo, para dar cara de jogo.
+========================================================= */
+
+
+/* =========================================
+   1. CORES, FONTES E MEDIDAS
+========================================= */
+
+:root {
+    color-scheme: light;
+
+    --fundo: #edf2f0;
+    --superficie: #ffffff;
+    --superficie-2: #e3eae7;
+    --tinta: #14212b;
+    --tinta-suave: #52626c;
+    --linha: #c9d5d0;
+
+    --ox: #c24e1c;          /* ferrugem */
+    --ox-claro: #fbe4d7;
+    --red: #1f62c8;         /* sulfato de cobre */
+    --red-claro: #dce8fb;
+    --eletron: #f2c230;     /* elétron */
+    --eletron-claro: #fcf1cc;
+    --tec: #13806a;         /* lítio / tecnologia */
+    --tec-claro: #d5f0e8;
+    --erro: #c2334a;
+    --erro-claro: #fadde2;
+
+    --sombra-dura: 5px 5px 0 var(--tinta);
+    --sombra-leve: 0 10px 30px rgba(20, 33, 43, 0.08);
+
+    --fonte-titulo: "Unbounded", "Trebuchet MS", system-ui, sans-serif;
+    --fonte-texto: "Atkinson Hyperlegible", system-ui, "Segoe UI", Arial, sans-serif;
+
+    --raio: 14px;
+    --largura: 1180px;
+}
+
+/* MODO NOTURNO: o laboratório com a luz apagada */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --fundo: #0d151d;
+    --superficie: #15202a;
+    --superficie-2: #1c2a36;
+    --tinta: #e4ecef;
+    --tinta-suave: #9aabb5;
+    --linha: #2c3c49;
+
+    --ox: #ff8a4c;
+    --ox-claro: #3a2215;
+    --red: #74a7ff;
+    --red-claro: #172a4b;
+    --eletron: #ffd452;
+    --eletron-claro: #3a3214;
+    --tec: #3ccfa5;
+    --tec-claro: #0f3329;
+    --erro: #ff6b81;
+    --erro-claro: #3d1820;
+
+    --sombra-dura: 5px 5px 0 #000000;
+    --sombra-leve: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================
+   2. BASE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--fonte-texto);
+    font-size: 17px;
+    line-height: 1.6;
+    background: var(--fundo);
+    color: var(--tinta);
+    transition: background-color 0.35s, color 0.35s;
+}
+
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+button, input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.pular-conteudo {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 999;
+    padding: 10px 16px;
+    background: var(--tinta);
+    color: var(--fundo);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.pular-conteudo:focus {
+    top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================
+   3. BOTÕES
+========================================= */
+
+.botao-principal,
+.botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 14px 24px;
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+}
+
+.botao-principal {
+    background: var(--eletron);
+    color: #14212b;
+    box-shadow: var(--sombra-dura);
+}
+
+.botao-principal:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--tinta);
+}
+
+.botao-principal:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--tinta);
+}
+
+.botao-principal:disabled {
+    background: var(--superficie-2);
+    color: var(--tinta-suave);
+    border-color: var(--linha);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+.botao-secundario {
+    background: transparent;
+    color: var(--tinta);
+}
+
+.botao-secundario:hover {
+    background: var(--superficie);
+}
+
+
+/* =========================================
+   4. CABEÇALHO
+========================================= */
+
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 14px max(24px, calc((100% - var(--largura)) / 2));
+
+    background: color-mix(in srgb, var(--fundo) 88%, transparent);
+    border-bottom: 2px solid var(--tinta);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-simbolo {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: var(--eletron);
+    color: #14212b;
+    border: 2px solid var(--tinta);
+    border-radius: 6px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.logo-nome {
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.menu {
+    display: flex;
+    gap: 6px;
+}
+
+.menu a {
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    color: var(--tinta-suave);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background: var(--superficie);
+    color: var(--tinta);
+}
+
+.acoes-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.botao-perfil {
+    padding: 9px 16px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 999px;
+
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.botao-perfil:hover {
+    background: var(--eletron-claro);
+}
+
+
+/* ---------- Botão da lua (troca claro/noturno) ---------- */
+
+.botao-lua {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 50%;
+
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.botao-lua:hover {
+    transform: rotate(-20deg);
+    background: var(--eletron-claro);
+}
+
+.botao-lua svg {
+    width: 22px;
+    height: 22px;
+}
+
+.icone-lua {
+    fill: var(--tinta);
+}
+
+.icone-sol {
+    display: none;
+    fill: var(--eletron);
+    stroke: var(--eletron);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* no modo noturno aparece o sol, para voltar ao claro */
+:root[data-theme="dark"] .icone-lua { display: none; }
+:root[data-theme="dark"] .icone-sol { display: block; }
+
+
+/* =========================================
+   5. INÍCIO
+========================================= */
+
+.inicio {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 64px;
+
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 80px 24px 64px;
+}
+
+.inicio-sobre {
+    margin-bottom: 18px;
+    color: var(--tinta-suave);
+    font-weight: 700;
+}
+
+.inicio h1 {
+    font-size: clamp(36px, 5.2vw, 62px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+}
+
+.inicio h1 .cor-ox {
+    color: var(--ox);
+}
+
+.inicio h1 .cor-red {
+    color: var(--red);
+}
+
+.inicio-descricao {
+    max-width: 52ch;
+    margin: 24px 0 32px;
+    color: var(--tinta-suave);
+    font-size: 19px;
+}
+
+.inicio-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+
+/* ---------- Elemento da tabela periódica ---------- */
+
+.elemento {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 128px;
+    aspect-ratio: 1;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 8px;
+}
+
+.elemento-numero {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.elemento-simbolo {
+    font-family: var(--fonte-titulo);
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.elemento-nome {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.elemento-ox {
+    background: var(--ox-claro);
+}
+
+.elemento-ox .elemento-simbolo {
+    color: var(--ox);
+}
+
+.elemento-red {
+    background: var(--red-claro);
+}
+
+.elemento-red .elemento-simbolo {
+    color: var(--red);
+}
+
+
+/* ---------- A reação animada do início ---------- */
+
+.reacao {
+    padding: 32px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 var(--tinta);
+}
+
+.reacao-atomos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reacao-caminho {
+    position: relative;
+    flex: 1;
+    height: 44px;
+}
+
+/* a linha tracejada por onde o elétron passa */
+.reacao-caminho::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    right: 4px;
+    border-top: 3px dashed var(--linha);
+}
+
+/* a pontinha da seta */
+.reacao-caminho::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 7px);
+    right: 2px;
+    border: 7px solid transparent;
+    border-left: 10px solid var(--linha);
+    border-right: 0;
+}
+
+.eletron {
+    position: absolute;
+    top: 50%;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+    margin-top: -19px;
+
+    background: var(--eletron);
+    color: #14212b;
+    border: 2px solid #14212b;
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    animation: eletron-viaja 2.6s ease-in-out infinite;
+}
+
+.eletron:nth-child(2) {
+    animation-delay: 1.3s;
+}
+
+@keyframes eletron-viaja {
+    0%   { left: 0;                  opacity: 0; transform: scale(0.6); }
+    15%  {                           opacity: 1; transform: scale(1); }
+    85%  {                           opacity: 1; transform: scale(1); }
+    100% { left: calc(100% - 38px);  opacity: 0; transform: scale(0.6); }
+}
+
+.reacao-legenda {
+    display: grid;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.reacao-legenda p {
+    padding-left: 14px;
+    border-left: 4px solid var(--linha);
+    color: var(--tinta-suave);
+}
+
+.reacao-legenda strong {
+    display: block;
+    color: var(--tinta);
+}
+
+.legenda-ox {
+    border-left-color: var(--ox) !important;
+}
+
+.legenda-red {
+    border-left-color: var(--red) !important;
+}
+
+.legenda-resultado {
+    border-left-color: var(--tinta) !important;
+    color: var(--tinta) !important;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   6. CRACHÁ DO JOGADOR
+========================================= */
+
+.cracha {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 36px;
+
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 22px 28px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-dura);
+}
+
+/* no celular o crachá não encosta na borda */
+@media (max-width: 1228px) {
+    .cracha {
+        margin: 0 24px;
+    }
+}
+
+.cracha-pessoa {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.cracha-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    background: var(--eletron-claro);
+    border: 2px solid var(--tinta);
+    border-radius: 50%;
+
+    font-size: 30px;
+}
+
+.cracha-pessoa h2 {
+    font-size: 20px;
+}
+
+.cracha-pessoa p {
+    color: var(--tinta-suave);
+    font-size: 15px;
+}
+
+.cracha-dados {
+    display: flex;
+    gap: 28px;
+}
+
+.cracha-dados dt {
+    color: var(--tinta-suave);
+    font-size: 14px;
+}
+
+.cracha-dados dd {
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cracha-progresso-texto {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.cracha-progresso-texto span {
+    color: var(--tinta-suave);
+}
+
+.barra-fundo {
+    height: 14px;
+    overflow: hidden;
+
+    background: var(--superficie-2);
+    border: 2px solid var(--tinta);
+    border-radius: 999px;
+}
+
+.barra-preenchida {
+    width: 0;
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--eletron) 0 10px,
+        color-mix(in srgb, var(--eletron) 75%, #ffffff) 10px 20px
+    );
+
+    transition: width 0.6s ease;
+}
+
+.botao-editar {
+    padding: 8px 14px;
+    background: none;
+    border: 2px solid var(--linha);
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.botao-editar:hover {
+    border-color: var(--tinta);
+}
+
+
+/* =========================================
+   7. SEÇÕES
+========================================= */
+
+.secao {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 96px 24px 0;
+}
+
+.titulo-secao {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.titulo-secao h2 {
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.titulo-secao p {
+    color: var(--tinta-suave);
+}
+
+.titulo-esquerda {
+    margin-left: 0;
+    text-align: left;
+}
+
+
+/* =========================================
+   8. MISSÕES (a trilha de elementos)
+========================================= */
+
+/* Cada missão tem sua cor */
+.cor-eletron { --c: var(--eletron); --c-claro: var(--eletron-claro); --c-texto: var(--tinta); }
+.cor-ox      { --c: var(--ox);      --c-claro: var(--ox-claro);      --c-texto: var(--ox); }
+.cor-red     { --c: var(--red);     --c-claro: var(--red-claro);     --c-texto: var(--red); }
+.cor-tec     { --c: var(--tec);     --c-claro: var(--tec-claro);     --c-texto: var(--tec); }
+
+.trilha-missoes {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+
+    list-style: none;
+}
+
+/* a linha que liga as missões, como uma trilha */
+.trilha-missoes::before {
+    content: "";
+    position: absolute;
+    top: 62px;
+    left: 8%;
+    right: 8%;
+    z-index: -1;
+    border-top: 3px dashed var(--linha);
+}
+
+.missao-card {
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.missao-card:not(.bloqueada):hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--c);
+}
+
+.missao-elemento {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 78px;
+    aspect-ratio: 1;
+    margin-bottom: 20px;
+
+    background: var(--c-claro);
+    border: 2px solid var(--tinta);
+    border-radius: 8px;
+}
+
+.missao-elemento .elemento-numero {
+    top: 4px;
+    left: 7px;
+    font-size: 13px;
+}
+
+.missao-elemento .elemento-simbolo {
+    font-size: 30px;
+    color: var(--c-texto);
+}
+
+/* selo de "concluída" no canto do elemento */
+.missao-card.concluida .missao-elemento::after {
+    content: "✓";
+
+    position: absolute;
+    top: -12px;
+    right: -12px;
+
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    background: var(--tec);
+    color: #ffffff;
+    border: 2px solid var(--tinta);
+    border-radius: 50%;
+
+    font-weight: 700;
+}
+
+.missao-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.missao-card > p {
+    color: var(--tinta-suave);
+    font-size: 16px;
+}
+
+.missao-card .missao-info {
+    margin: 12px 0 20px;
+    padding-top: 14px;
+    border-top: 2px dotted var(--linha);
+
+    color: var(--tinta);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.btn-missao {
+    margin-top: auto;
+    padding: 12px;
+
+    background: var(--c);
+    color: #ffffff;
+    border: 2px solid var(--tinta);
+    border-radius: 10px;
+
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.cor-eletron .btn-missao {
+    color: #14212b;
+}
+
+:root[data-theme="dark"] .btn-missao {
+    color: #0d151d;
+}
+
+.btn-missao:hover {
+    filter: brightness(1.08);
+}
+
+/* Missão bloqueada: tracejada e apagada */
+.missao-card.bloqueada {
+    border-style: dashed;
+    border-color: var(--linha);
+}
+
+.missao-card.bloqueada .missao-elemento {
+    background: var(--superficie-2);
+    border-color: var(--linha);
+}
+
+.missao-card.bloqueada .missao-elemento .elemento-simbolo,
+.missao-card.bloqueada h3,
+.missao-card.bloqueada .missao-info {
+    color: var(--tinta-suave);
+}
+
+.btn-missao.bloqueada,
+.missao-card.bloqueada .btn-missao {
+    background: var(--superficie-2);
+    color: var(--tinta-suave);
+    border-color: var(--linha);
+    cursor: not-allowed;
+}
+
+.missao-card .btn-missao.concluida,
+:root[data-theme="dark"] .missao-card .btn-missao.concluida {
+    background: var(--superficie);
+    color: var(--tinta);
+}
+
+
+/* =========================================
+   9. RANKING E MEDALHAS
+========================================= */
+
+.secao-dupla {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 56px;
+    align-items: start;
+}
+
+.ranking-lista {
+    overflow: hidden;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio);
+}
+
+.ranking-item {
+    display: grid;
+    grid-template-columns: 44px 40px 1fr auto;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 18px;
+    border-bottom: 2px solid var(--superficie-2);
+}
+
+.ranking-item:last-child {
+    border-bottom: none;
+}
+
+.ranking-posicao {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border: 2px solid var(--linha);
+    border-radius: 6px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.podio-1 .ranking-posicao { background: var(--eletron); border-color: var(--tinta); color: #14212b; }
+.podio-2 .ranking-posicao { background: #d7dde2; border-color: var(--tinta); color: #14212b; }
+.podio-3 .ranking-posicao { background: #e9b38b; border-color: var(--tinta); color: #14212b; }
+
+.ranking-avatar {
+    font-size: 24px;
+}
+
+.ranking-nome {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranking-xp {
+    font-weight: 700;
+    color: var(--tinta-suave);
+}
+
+.ranking-item.jogador-atual {
+    background: var(--red-claro);
+}
+
+.ranking-item.jogador-atual .ranking-nome::after {
+    content: " (você)";
+    color: var(--red);
+    font-weight: 400;
+}
+
+.ranking-item.jogador-atual .ranking-xp {
+    color: var(--red);
+}
+
+.aviso-ranking {
+    margin-top: 12px;
+    color: var(--tinta-suave);
+    font-size: 14px;
+}
+
+.grade-medalhas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.medalha {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 16px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 10px;
+}
+
+.medalha-simbolo {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+
+    background: var(--eletron);
+    color: #14212b;
+    border: 2px solid #14212b;
+    border-radius: 50%;
+
+    font-family: var(--fonte-titulo);
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.medalha h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.medalha p {
+    color: var(--tinta-suave);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.medalha small {
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.medalha.conquistada {
+    background: var(--eletron-claro);
+}
+
+.medalha.conquistada small {
+    color: var(--tec);
+}
+
+.medalha.bloqueada {
+    border-style: dashed;
+    border-color: var(--linha);
+}
+
+.medalha.bloqueada .medalha-simbolo {
+    background: transparent;
+    color: var(--tinta-suave);
+    border: 2px dashed var(--linha);
+}
+
+.medalha.bloqueada h3 {
+    color: var(--tinta-suave);
+}
+
+.medalha.bloqueada small {
+    display: none;
+}
+
+
+/* =========================================
+   10. APRENDA: OXIDAÇÃO x REDUÇÃO
+========================================= */
+
+.comparacao {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+}
+
+.lado {
+    padding: 32px;
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio);
+}
+
+.lado h3 {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.lado p {
+    color: var(--tinta-suave);
+    max-width: 46ch;
+}
+
+.lado .lado-regra {
+    margin-bottom: 14px;
+    color: var(--tinta);
+    font-size: 19px;
+}
+
+.lado-equacao {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 14px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 8px;
+
+    color: var(--tinta) !important;
+    font-family: var(--fonte-titulo);
+    font-size: 16px;
+}
+
+.lado-ox {
+    background: var(--ox-claro);
+}
+
+.lado-ox h3,
+.lado-ox .lado-regra strong {
+    color: var(--ox);
+}
+
+.lado-red {
+    background: var(--red-claro);
+}
+
+.lado-red h3,
+.lado-red .lado-regra strong {
+    color: var(--red);
+}
+
+/* o elétron passando de um lado para o outro */
+.comparacao-meio {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 76px;
+}
+
+.comparacao-meio::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 3px dashed var(--tinta);
+}
+
+.comparacao-meio span {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--eletron);
+    color: #14212b;
+    border: 2px solid var(--tinta);
+    border-radius: 50%;
+
+    font-weight: 700;
+}
+
+.curiosidade {
+    margin-top: 28px;
+    padding: 28px 32px;
+
+    border: 2px dashed var(--tinta-suave);
+    border-radius: var(--raio);
+}
+
+.curiosidade h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.curiosidade p {
+    max-width: 75ch;
+    color: var(--tinta-suave);
+}
+
+
+/* =========================================
+   11. RODAPÉ
+========================================= */
+
+.rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: 110px;
+    padding: 32px max(24px, calc((100% - var(--largura)) / 2));
+
+    border-top: 2px solid var(--tinta);
+    color: var(--tinta-suave);
+}
+
+
+/* =========================================
+   12. MODAL DO PERFIL
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(10, 18, 25, 0.6);
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-conteudo {
+    position: relative;
+
+    width: 100%;
+    max-width: 440px;
+    padding: 34px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 var(--tinta);
+
+    animation: modal-entra 0.25s ease-out;
+}
+
+@keyframes modal-entra {
+    from { transform: translateY(14px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-conteudo h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.modal-conteudo > p {
+    color: var(--tinta-suave);
+    margin-bottom: 22px;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    width: 36px;
+    height: 36px;
+
+    background: none;
+    border: 2px solid var(--linha);
+    border-radius: 50%;
+
+    font-size: 22px;
+    line-height: 1;
+}
+
+.fechar-modal:hover {
+    border-color: var(--tinta);
+}
+
+#formPerfil label,
+#formPerfil .rotulo {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+#formPerfil input {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 13px 15px;
+
+    background: var(--fundo);
+    border: 2px solid var(--tinta);
+    border-radius: 10px;
+}
+
+.selecao-avatares {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 26px;
+}
+
+.avatar-opcao {
+    aspect-ratio: 1;
+
+    background: var(--fundo);
+    border: 2px solid var(--linha);
+    border-radius: 10px;
+
+    font-size: 24px;
+}
+
+.avatar-opcao:hover {
+    border-color: var(--tinta);
+}
+
+.avatar-opcao.selecionado {
+    background: var(--eletron-claro);
+    border-color: var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+}
+
+.botao-salvar {
+    width: 100%;
+}
+
+
+/* =========================================
+   13. NOTIFICAÇÃO
+========================================= */
+
+.notificacao {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 600;
+
+    max-width: 340px;
+    padding: 14px 20px;
+
+    background: var(--tinta);
+    color: var(--fundo);
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 var(--eletron);
+
+    font-weight: 700;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: 0.3s;
+}
+
+.notificacao.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   14. PÁGINAS DAS MISSÕES
+========================================= */
+
+.pagina-missao {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+}
+
+.voltar-missoes {
+    display: inline-block;
+    margin-bottom: 30px;
+
+    color: var(--tinta-suave);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.voltar-missoes:hover {
+    color: var(--tinta);
+    text-decoration: underline;
+}
+
+.cabecalho-missao {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.cabecalho-missao .missao-elemento {
+    flex-shrink: 0;
+    width: 96px;
+    margin: 0;
+}
+
+.cabecalho-missao .missao-elemento .elemento-simbolo {
+    font-size: 36px;
+}
+
+.cabecalho-missao .etiqueta {
+    color: var(--tinta-suave);
+    font-weight: 700;
+}
+
+.cabecalho-missao h1 {
+    font-size: clamp(28px, 4.4vw, 40px);
+    font-weight: 900;
+    margin: 4px 0 6px;
+}
+
+.cabecalho-missao p {
+    color: var(--tinta-suave);
+}
+
+.quiz-caixa {
+    padding: 32px;
+
+    background: var(--superficie);
+    border: 2px solid var(--tinta);
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 var(--c, var(--tinta));
+}
+
+.quiz-progresso {
+    display: flex;
+    justify-content: space-between;
+    color: var(--tinta-suave);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.barra-progresso {
+    height: 12px;
+    margin: 10px 0 28px;
+    overflow: hidden;
+
+    background: var(--superficie-2);
+    border: 2px solid var(--tinta);
+    border-radius: 999px;
+}
+
+.barra-progresso > div {
+    width: 0;
+    height: 100%;
+    background: var(--c, var(--eletron));
+    transition: width 0.4s ease;
+}
+
+.quiz-pergunta {
+    margin-bottom: 22px;
+}
+
+.icone-pergunta {
+    display: none;
+}
+
+.quiz-pergunta h2 {
+    font-size: clamp(20px, 2.8vw, 26px);
+    line-height: 1.3;
+}
+
+.opcoes-quiz {
+    display: grid;
+    gap: 12px;
+    counter-reset: opcao;
+}
+
+.opcao-quiz {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    padding: 12px 16px 12px 12px;
+
+    background: var(--fundo);
+    border: 2px solid var(--linha);
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+
+    transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+
+/* letra A, B, C, D antes de cada opção */
+.opcao-quiz::before {
+    counter-increment: opcao;
+    content: counter(opcao, upper-alpha);
+
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--superficie);
+    border: 2px solid var(--linha);
+    border-radius: 8px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 14px;
+}
+
+.opcao-quiz:hover:not(:disabled) {
+    border-color: var(--tinta);
+    transform: translateX(4px);
+}
+
+.opcao-quiz.selecionada {
+    background: var(--red-claro);
+    border-color: var(--red);
+}
+
+.opcao-quiz.selecionada::before {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+.opcao-quiz.correta {
+    background: var(--tec-claro);
+    border-color: var(--tec);
+}
+
+.opcao-quiz.correta::before {
+    content: "✓";
+    background: var(--tec);
+    border-color: var(--tec);
+    color: #ffffff;
+}
+
+.opcao-quiz.errada {
+    background: var(--erro-claro);
+    border-color: var(--erro);
+}
+
+.opcao-quiz.errada::before {
+    content: "✕";
+    background: var(--erro);
+    border-color: var(--erro);
+    color: #ffffff;
+}
+
+.opcao-quiz:disabled {
+    cursor: default;
+}
+
+.feedback-quiz {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    border: 2px solid;
+}
+
+.feedback-quiz[hidden] {
+    display: none;
+}
+
+.feedback-quiz p {
+    margin-top: 6px;
+}
+
+.feedback-quiz.acerto {
+    background: var(--tec-claro);
+    border-color: var(--tec);
+}
+
+.feedback-quiz.acerto strong {
+    color: var(--tec);
+}
+
+.feedback-quiz.erro {
+    background: var(--erro-claro);
+    border-color: var(--erro);
+}
+
+.feedback-quiz.erro > strong:first-child {
+    color: var(--erro);
+}
+
+.quiz-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 26px;
+}
+
+.quiz-rodape > span {
+    color: var(--tinta-suave);
+    font-size: 15px;
+}
+
+.perfil-mini {
+    padding: 8px 14px;
+
+    background: var(--eletron);
+    color: #14212b;
+    border: 2px solid var(--tinta);
+    border-radius: 999px;
+
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dica-missao {
+    margin-top: 32px;
+    padding: 20px 24px;
+
+    border: 2px dashed var(--tinta-suave);
+    border-radius: var(--raio);
+}
+
+.dica-missao span {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.dica-missao p {
+    color: var(--tinta-suave);
+}
+
+
+/* =========================================
+   15. CELULAR E TABLET
+========================================= */
+
+@media (max-width: 1040px) {
+    .cabecalho {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .inicio {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        padding-top: 56px;
+    }
+
+    .reacao {
+        max-width: 560px;
+    }
+
+    .cracha {
+        grid-template-columns: 1fr auto;
+        gap: 22px;
+    }
+
+    .cracha-dados {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+
+    .cracha-progresso {
+        grid-column: 1 / -1;
+        order: 4;
+    }
+
+    .trilha-missoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trilha-missoes::before {
+        display: none;
+    }
+
+    .secao-dupla {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    body {
+        font-size: 16px;
+    }
+
+    .secao {
+        padding-top: 72px;
+    }
+
+
+    .reacao {
+        padding: 22px;
+    }
+
+    .elemento {
+        width: 96px;
+    }
+
+    .elemento-simbolo {
+        font-size: 36px;
+    }
+
+    .elemento-nome {
+        font-size: 13px;
+    }
+
+    .cracha-dados {
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .cracha-dados dd {
+        font-size: 19px;
+    }
+
+    .trilha-missoes {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-medalhas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .comparacao {
+        grid-template-columns: 1fr;
+    }
+
+    .comparacao-meio {
+        width: auto;
+        height: 70px;
+    }
+
+    .comparacao-meio::before {
+        left: 50%;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        border-top: none;
+        border-left: 3px dashed var(--tinta);
+    }
+
+    .lado {
+        padding: 24px;
+    }
+
+    .cabecalho-missao {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .quiz-caixa {
+        padding: 22px;
+    }
+
+    .quiz-rodape {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modal-conteudo {
+        padding: 28px 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .logo-nome {
+        display: none;
+    }
+
+    .botao-perfil {
+        padding: 8px 12px;
+    }
+}
+
+
+/* =========================================
+   16. AJUSTES FINOS PARA CELULAR
+========================================= */
+
+@media (max-width: 720px) {
+
+    .inicio {
+        padding: 40px 18px 40px;
+        gap: 32px;
+    }
+
+    .inicio-descricao {
+        margin: 16px 0 24px;
+    }
+
+    .inicio-botoes > a {
+        flex: 1 1 100%;
+    }
+
+    /* animação do Fe e do O menor, com espaço para o elétron */
+    .reacao {
+        padding: 18px;
+        box-shadow: 6px 6px 0 var(--tinta);
+    }
+
+    .elemento {
+        width: 82px;
+    }
+
+    .elemento-simbolo {
+        font-size: 32px;
+    }
+
+    .elemento-nome {
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .eletron {
+        width: 26px;
+        height: 26px;
+        margin-top: -13px;
+        font-size: 11px;
+    }
+
+    @keyframes eletron-viaja {
+        0%   { left: 0;                 opacity: 0; transform: scale(0.6); }
+        15%  {                          opacity: 1; transform: scale(1); }
+        85%  {                          opacity: 1; transform: scale(1); }
+        100% { left: calc(100% - 26px); opacity: 0; transform: scale(0.6); }
+    }
+
+    .reacao-legenda {
+        margin-top: 16px;
+        gap: 6px;
+        font-size: 15px;
+    }
+
+    /* crachá compacto */
+    .cracha {
+        margin: 0 18px;
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .cracha-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .cracha-pessoa h2 {
+        font-size: 17px;
+    }
+
+    .cracha-pessoa p {
+        font-size: 13px;
+    }
+
+    .botao-editar {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .secao {
+        padding: 64px 18px 0;
+    }
+
+    .titulo-secao {
+        margin-bottom: 26px;
+    }
+
+    /* missões em linhas: elemento à esquerda, nome e botão à direita */
+    .trilha-missoes {
+        gap: 12px;
+    }
+
+    .missao-card {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        align-items: center;
+        column-gap: 14px;
+        row-gap: 12px;
+        padding: 14px;
+    }
+
+    .missao-elemento {
+        width: 64px;
+        margin: 0;
+    }
+
+    .missao-elemento .elemento-simbolo {
+        font-size: 24px;
+    }
+
+    .missao-elemento .elemento-numero {
+        font-size: 11px;
+    }
+
+    .missao-card h3 {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .missao-card .missao-info {
+        display: none;
+    }
+
+    .btn-missao {
+        grid-column: 1 / -1;
+        padding: 10px;
+    }
+
+    .missao-card.concluida .missao-elemento::after {
+        width: 24px;
+        height: 24px;
+        top: -9px;
+        right: -9px;
+        font-size: 13px;
+    }
+
+    /* medalhas em linhas curtinhas */
+    .grade-medalhas {
+        gap: 10px;
+    }
+
+    .medalha {
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        align-items: center;
+        column-gap: 10px;
+        padding: 10px;
+    }
+
+    .medalha-simbolo {
+        width: 38px;
+        height: 38px;
+        margin: 0;
+        font-size: 13px;
+        grid-row: span 2;
+    }
+
+    .medalha h3 {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .medalha small {
+        padding: 0;
+        font-size: 11px;
+    }
+
+    .ranking-item {
+        grid-template-columns: 38px 30px 1fr auto;
+        padding: 11px 12px;
+    }
+
+    .ranking-avatar {
+        font-size: 20px;
+    }
+
+    .lado h3 {
+        font-size: 24px;
+    }
+
+    .rodape {
+        margin-top: 72px;
+        padding: 24px 18px;
+    }
+
+    .pagina-missao {
+        padding: 24px 18px 0;
+    }
+
+    .voltar-missoes {
+        margin-bottom: 18px;
+    }
+
+    .cabecalho-missao .missao-elemento {
+        width: 70px;
+    }
+
+    .cabecalho-missao .missao-elemento .elemento-simbolo {
+        font-size: 26px;
+    }
+
+    .opcao-quiz {
+        font-size: 16px;
+    }
+}

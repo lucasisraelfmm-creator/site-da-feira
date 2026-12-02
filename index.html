@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REDOX Quest | Aprenda oxidação e redução jogando</title>
+
+    <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar" branco) -->
+    <script>
+        try {
+            var t = localStorage.getItem("redoxTema");
+            if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+            document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+        } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="js/tema.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <a class="pular-conteudo" href="#missoes">Pular para as missões</a>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <a href="index.html" class="logo" aria-label="REDOX Quest, página inicial">
+            <span class="logo-simbolo" aria-hidden="true">Rx</span>
+            <span class="logo-nome">REDOX Quest</span>
+        </a>
+
+        <nav class="menu" aria-label="Seções">
+            <a href="#missoes">Missões</a>
+            <a href="#ranking">Ranking</a>
+            <a href="#aprenda">Aprenda</a>
+        </nav>
+
+        <div class="acoes-cabecalho">
+            <button id="botaoTema" class="botao-lua" type="button" aria-label="Ativar modo noturno">
+                <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+                <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+            </button>
+
+            <button id="botaoPerfil" class="botao-perfil" type="button">
+                Criar perfil
+            </button>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- INÍCIO -->
+        <section class="inicio" id="inicio">
+
+            <div class="inicio-texto">
+                <h1>
+                    Desvende o mundo da
+                    <span class="cor-ox">oxidação</span> e da
+                    <span class="cor-red">redução</span>
+                </h1>
+
+                <p class="inicio-descricao">
+                    Responda, ganhe XP e aprenda química jogando.
+                </p>
+
+                <div class="inicio-botoes">
+                    <a href="#missoes" class="botao-principal" id="botaoComecar">
+                        Começar a jogar
+                    </a>
+                    <a href="#aprenda" class="botao-secundario">
+                        Ver o conteúdo
+                    </a>
+                </div>
+            </div>
+
+            <!-- A reação animada: o ferro perde elétrons, o oxigênio recebe -->
+            <figure class="reacao" aria-label="Animação: o ferro perde dois elétrons e o oxigênio recebe esses elétrons">
+
+                <div class="reacao-atomos">
+                    <div class="elemento elemento-ox">
+                        <span class="elemento-numero">26</span>
+                        <span class="elemento-simbolo">Fe</span>
+                        <span class="elemento-nome">Ferro</span>
+                    </div>
+
+                    <div class="reacao-caminho" aria-hidden="true">
+                        <span class="eletron">e⁻</span>
+                        <span class="eletron">e⁻</span>
+                    </div>
+
+                    <div class="elemento elemento-red">
+                        <span class="elemento-numero">8</span>
+                        <span class="elemento-simbolo">O</span>
+                        <span class="elemento-nome">Oxigênio</span>
+                    </div>
+                </div>
+
+                <figcaption class="reacao-legenda">
+                    <p class="legenda-ox"><strong>Fe perde elétrons:</strong> oxida</p>
+                    <p class="legenda-red"><strong>O ganha elétrons:</strong> reduz</p>
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+
+        <!-- PAINEL DO JOGADOR (crachá do laboratório) -->
+        <section class="cracha" id="painel" aria-label="Seu progresso">
+
+            <div class="cracha-pessoa">
+                <div class="cracha-avatar" id="avatarPainel">👩‍🔬</div>
+                <div>
+                    <h2 id="nomeJogador">Visitante</h2>
+                    <p id="nivelJogador">Nível 1 — Iniciante</p>
+                </div>
+            </div>
+
+            <dl class="cracha-dados">
+                <div>
+                    <dt>Experiência</dt>
+                    <dd id="xpJogador">0 XP</dd>
+                </div>
+                <div hidden>
+                    <dt>Acertos</dt>
+                    <dd id="sequencia">0</dd>
+                </div>
+                <div>
+                    <dt>Medalhas</dt>
+                    <dd id="totalMedalhas">0</dd>
+                </div>
+            </dl>
+
+            <div class="cracha-progresso">
+                <div class="cracha-progresso-texto">
+                    <span>Progresso</span>
+                    <strong id="textoProgresso">0 de 4 missões</strong>
+                </div>
+                <div class="barra-fundo">
+                    <div class="barra-preenchida" id="barraProgresso"></div>
+                </div>
+            </div>
+
+            <button id="editarPerfil" class="botao-editar" type="button">
+                Editar perfil
+            </button>
+
+        </section>
+
+
+        <!-- MISSÕES -->
+        <section class="secao" id="missoes">
+
+            <div class="titulo-secao">
+                <h2>Escolha sua missão</h2>
+                <p>Termine uma para liberar a próxima.</p>
+            </div>
+
+            <ol class="trilha-missoes">
+
+                <li class="missao-card cor-eletron" data-missao="0">
+                    <div class="missao-elemento">
+                        <span class="elemento-numero">1</span>
+                        <span class="elemento-simbolo">e⁻</span>
+                    </div>
+                    <h3>O mundo dos elétrons</h3>
+                    <p class="missao-info">3 perguntas</p>
+                    <a href="MISSOES/missao1.html" class="btn-missao">Iniciar missão</a>
+                </li>
+
+                <li class="missao-card cor-ox bloqueada" data-missao="1">
+                    <div class="missao-elemento">
+                        <span class="elemento-numero">2</span>
+                        <span class="elemento-simbolo">Ox</span>
+                    </div>
+                    <h3>Perdendo elétrons</h3>
+                    <p class="missao-info">3 perguntas</p>
+                    <a href="MISSOES/missao2.html" class="btn-missao">Bloqueada</a>
+                </li>
+
+                <li class="missao-card cor-red bloqueada" data-missao="2">
+                    <div class="missao-elemento">
+                        <span class="elemento-numero">3</span>
+                        <span class="elemento-simbolo">Rd</span>
+                    </div>
+                    <h3>Recebendo elétrons</h3>
+                    <p class="missao-info">3 perguntas</p>
+                    <a href="MISSOES/missao3.html" class="btn-missao">Bloqueada</a>
+                </li>
+
+                <li class="missao-card cor-tec bloqueada" data-missao="3">
+                    <div class="missao-elemento">
+                        <span class="elemento-numero">4</span>
+                        <span class="elemento-simbolo">Li</span>
+                    </div>
+                    <h3>REDOX na tecnologia</h3>
+                    <p class="missao-info">3 perguntas</p>
+                    <a href="MISSOES/missao4.html" class="btn-missao">Bloqueada</a>
+                </li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- RANKING + MEDALHAS lado a lado -->
+        <div class="secao secao-dupla">
+
+            <section id="ranking" class="bloco-ranking">
+                <div class="titulo-secao titulo-esquerda">
+                    <h2>Ranking</h2>
+                </div>
+
+                <div class="ranking-lista" id="listaRanking">
+                    <!-- O JavaScript monta esta lista -->
+                </div>
+            </section>
+
+            <section id="medalhas" class="bloco-medalhas">
+                <div class="titulo-secao titulo-esquerda">
+                    <h2>Medalhas</h2>
+                </div>
+
+                <div class="grade-medalhas" id="gradeMedalhas">
+
+                    <div class="medalha bloqueada" data-medalha="perfil">
+                        <span class="medalha-simbolo">Pp</span>
+                        <h3>Primeiro passo</h3>
+                        <small>Bloqueada</small>
+                    </div>
+
+                    <div class="medalha bloqueada" data-medalha="primeiro_acerto">
+                        <span class="medalha-simbolo">Ac</span>
+                        <h3>Primeiro acerto</h3>
+                        <small>Bloqueada</small>
+                    </div>
+
+                    <div class="medalha bloqueada" data-medalha="primeira_missao">
+                        <span class="medalha-simbolo">Ex</span>
+                        <h3>Explorador</h3>
+                        <small>Bloqueada</small>
+                    </div>
+
+                    <div class="medalha bloqueada" data-medalha="cinco_acertos">
+                        <span class="medalha-simbolo">Mb</span>
+                        <h3>Mente brilhante</h3>
+                        <small>Bloqueada</small>
+                    </div>
+
+                    <div class="medalha bloqueada" data-medalha="cem_xp">
+                        <span class="medalha-simbolo">Cx</span>
+                        <h3>Centurião XP</h3>
+                        <small>Bloqueada</small>
+                    </div>
+
+                    <div class="medalha bloqueada" data-medalha="tres_missoes">
+                        <span class="medalha-simbolo">Ql</span>
+                        <h3>Quase lá</h3>
+                        <small>Bloqueada</small>
+                    </div>
+
+                    <div class="medalha bloqueada" data-medalha="dez_acertos">
+                        <span class="medalha-simbolo">Es</span>
+                        <h3>Especialista</h3>
+                        <small>Bloqueada</small>
+                    </div>
+
+                    <div class="medalha bloqueada" data-medalha="todas_missoes">
+                        <span class="medalha-simbolo">Mr</span>
+                        <h3>Mestre REDOX</h3>
+                        <small>Bloqueada</small>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+
+        <!-- CONTEÚDO -->
+        <section class="secao" id="aprenda">
+
+            <div class="titulo-secao">
+                <h2>O que é REDOX?</h2>
+                <p>Um perde elétrons, o outro ganha. Sempre juntos.</p>
+            </div>
+
+            <div class="comparacao">
+
+                <article class="lado lado-ox">
+                    <h3>Oxidação</h3>
+                    <p class="lado-regra">Perde elétrons. O NOX <strong>aumenta</strong>.</p>
+                    <p class="lado-equacao">Fe → Fe²⁺ + 2e⁻</p>
+                </article>
+
+                <div class="comparacao-meio" aria-hidden="true">
+                    <span>e⁻</span>
+                </div>
+
+                <article class="lado lado-red">
+                    <h3>Redução</h3>
+                    <p class="lado-regra">Recebe elétrons. O NOX <strong>diminui</strong>.</p>
+                    <p class="lado-equacao">Cu²⁺ + 2e⁻ → Cu</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <a href="#inicio" class="logo">
+            <span class="logo-simbolo" aria-hidden="true">Rx</span>
+            <span class="logo-nome">REDOX Quest</span>
+        </a>
+        <p>Projeto educativo sobre oxidação e redução.</p>
+    </footer>
+
+
+    <!-- MODAL DE PERFIL -->
+    <div class="modal" id="modalPerfil" aria-hidden="true">
+        <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+
+            <button class="fechar-modal" id="fecharPerfil" type="button" aria-label="Fechar">×</button>
+
+            <h2 id="tituloModal">Crie seu perfil!</h2>
+            <p>Escolha um nome e um avatar para entrar no laboratório.</p>
+
+            <form id="formPerfil">
+                <label for="campoNome">Nome do jogador</label>
+                <input type="text" id="campoNome" maxlength="20"
+                       placeholder="Como quer ser chamado?" required>
+
+                <span class="rotulo">Avatar</span>
+                <div class="selecao-avatares">
+                    <button type="button" class="avatar-opcao selecionado" data-avatar="👩‍🔬" aria-label="Cientista">👩‍🔬</button>
+                    <button type="button" class="avatar-opcao" data-avatar="👨‍🔬" aria-label="Cientista">👨‍🔬</button>
+                    <button type="button" class="avatar-opcao" data-avatar="🧑‍🔬" aria-label="Cientista">🧑‍🔬</button>
+                    <button type="button" class="avatar-opcao" data-avatar="🧪" aria-label="Tubo de ensaio">🧪</button>
+                    <button type="button" class="avatar-opcao" data-avatar="⚛️" aria-label="Átomo">⚛️</button>
+                    <button type="button" class="avatar-opcao" data-avatar="🤖" aria-label="Robô">🤖</button>
+                </div>
+
+                <button type="submit" class="botao-principal botao-salvar">
+                    Salvar perfil
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- NOTIFICAÇÃO -->
+    <div class="notificacao" id="notificacao" role="status"></div>
+
+</body>
+</html>
