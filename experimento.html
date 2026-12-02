@@ -142,7 +142,7 @@
                 <text class="lab-bandeja-texto" x="320" y="560" text-anchor="middle">arraste daqui ↑</text>
 
                 <!-- PONTE SALINA (arrastável) -->
-                <g id="ponte" class="lab-ponte" tabindex="0" role="button" aria-label="Ponte salina. Arraste até os béqueres ou aperte Enter para encaixar." transform="translate(0 262)">
+                <g id="ponte" class="lab-ponte" aria-label="Ponte salina. Arraste até os béqueres." transform="translate(0 262)">
                     <rect class="lab-ponte-pega" x="218" y="180" width="204" height="208" rx="20"/>
                     <path class="lab-ponte-borda" d="M238 380 V222 Q238 198 262 198 H378 Q402 198 402 222 V380"/>
                     <path class="lab-ponte-gel" d="M238 380 V222 Q238 198 262 198 H378 Q402 198 402 222 V380"/>
@@ -168,8 +168,9 @@
                 <li id="passoLampada"><span class="lab-marca"><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg></span> Lâmpada acesa</li>
             </ol>
 
+            <p class="lab-instrucao" id="instrucao">Segure a ponte salina e arraste até os béqueres: uma ponta em cada lado.</p>
+
             <div class="lab-botoes">
-                <button type="button" class="botao-principal" id="botaoEncaixar"><svg class="icone" aria-hidden="true"><use href="#i-lampada"/></svg> Encaixar ponte</button>
                 <button type="button" class="botao-secundario" id="botaoRetirar" hidden><svg class="icone" aria-hidden="true"><use href="#i-repetir"/></svg> Retirar ponte</button>
             </div>
 

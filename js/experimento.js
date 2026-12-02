@@ -11,7 +11,7 @@
     const bancada = document.getElementById("bancada");
     const dica = document.getElementById("dica");
     const leituraVolt = document.getElementById("leituraVolt");
-    const botaoEncaixar = document.getElementById("botaoEncaixar");
+    const instrucao = document.getElementById("instrucao");
     const botaoRetirar = document.getElementById("botaoRetirar");
     const explicacao = document.getElementById("explicacao");
     const passoPonte = document.getElementById("passoPonte");
@@ -72,7 +72,7 @@
             ponte.setAttribute("aria-label", "Ponte salina encaixada. Aperte Enter para retirar.");
             passoPonte.classList.add("feito");
             passoLampada.classList.add("feito");
-            botaoEncaixar.hidden = true;
+            instrucao.hidden = true;
             botaoRetirar.hidden = false;
             explicacao.hidden = false;
             dica.textContent = "Circuito fechado! Os elétrons saem do zinco, passam pela lâmpada e chegam ao cobre.";
@@ -84,12 +84,12 @@
     function retirar() {
         encaixada = false;
         bancada.classList.remove("acesa");
-        ponte.setAttribute("aria-label", "Ponte salina. Arraste até os béqueres ou aperte Enter para encaixar.");
+        ponte.setAttribute("aria-label", "Ponte salina. Arraste até os béqueres.");
         passoPonte.classList.remove("feito");
         passoLampada.classList.remove("feito");
-        botaoEncaixar.hidden = false;
+        instrucao.hidden = false;
         botaoRetirar.hidden = true;
-        dica.textContent = "Sem a ponte salina, as cargas se acumulam e a corrente para. A lâmpada apagou!";
+        dica.textContent = "Sem a ponte salina, as cargas se acumulam e a corrente para. A lâmpada apagou! Arraste a ponte de novo.";
         animarVoltimetro(0);
         pararParticulas();
         animarAte(INICIO.x, INICIO.y);
@@ -204,8 +204,11 @@
         arrastando = false;
         bancada.classList.remove("perto");
 
-        // Um toque sem arrastar também encaixa (mais fácil no celular)
-        if (!moveu || Math.hypot(pos.x, pos.y) < DISTANCIA_ENCAIXE) {
+        // Só encaixa se a pessoa arrastar a ponte até os béqueres
+        if (!moveu) {
+            ponte.classList.remove("arrastando");
+            dica.textContent = "Segure e arraste a ponte salina até os béqueres!";
+        } else if (Math.hypot(pos.x, pos.y) < DISTANCIA_ENCAIXE) {
             encaixar();
         } else {
             ponte.classList.remove("arrastando");
@@ -223,14 +226,5 @@
         moveu = false;
     });
 
-    // Teclado
-    ponte.addEventListener("keydown", (evento) => {
-        if (evento.key === "Enter" || evento.key === " ") {
-            evento.preventDefault();
-            encaixada ? retirar() : encaixar();
-        }
-    });
-
-    botaoEncaixar.addEventListener("click", encaixar);
     botaoRetirar.addEventListener("click", retirar);
 })();

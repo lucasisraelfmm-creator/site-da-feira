@@ -3399,3 +3399,11 @@ symbol .cheio {
 
 .lab-ponte-pega { fill: transparent; }
 .lab-bancada.acesa .lab-ponte-pega { cursor: pointer; }
+
+.lab-instrucao {
+    padding: 12px 14px;
+    border: 2px dashed var(--eletron);
+    border-radius: 12px;
+    background: var(--eletron-claro);
+    font-weight: 700;
+}
