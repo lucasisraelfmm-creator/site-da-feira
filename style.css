@@ -1976,3 +1976,258 @@ a {
         font-size: 16px;
     }
 }
+
+
+/* =========================================
+   17. ÍCONES
+   Todos os ícones são SVG desenhados no próprio
+   HTML (sprite no começo do <body>), com o mesmo
+   traço arredondado. Eles pegam a cor do texto.
+========================================= */
+
+.icone {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    vertical-align: -0.18em;
+}
+
+/* partes do ícone que são preenchidas (núcleo do átomo, estrelinha...) */
+.icone .cheio,
+symbol .cheio {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Logo: frasco de laboratório */
+.logo-simbolo .icone {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.2;
+}
+
+/* Menu com ícones */
+.menu a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.menu a .icone {
+    color: var(--tinta-suave);
+}
+
+.menu a:hover .icone {
+    color: var(--ox);
+}
+
+.botao-perfil {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.botao-editar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Ícone grande ao lado dos títulos das seções */
+.icone-titulo {
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.3em;
+    padding: 0.12em;
+
+    background: var(--eletron);
+    color: #14212b;
+    border: 2px solid var(--tinta);
+    border-radius: 10px;
+
+    stroke-width: 2.4;
+    vertical-align: -0.12em;
+    box-sizing: content-box;
+}
+
+/* Crachá: ícones nos dados */
+.cracha-dados dt {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cracha-dados dt .icone {
+    color: var(--ox);
+}
+
+/* Missões: ícone grande no meio do elemento,
+   sigla pequena no canto de baixo */
+.missao-elemento {
+    position: relative;
+}
+
+.missao-elemento .missao-icone {
+    width: 36px;
+    height: 36px;
+    stroke-width: 2.2;
+    color: var(--c-texto);
+}
+
+.missao-elemento .elemento-simbolo {
+    position: absolute;
+    right: 6px;
+    bottom: 4px;
+
+    font-size: 12px !important;
+    line-height: 1;
+}
+
+.missao-card.bloqueada .missao-icone {
+    color: var(--tinta-suave);
+}
+
+.cor-eletron .missao-icone {
+    color: #8a6a00;
+}
+
+:root[data-theme="dark"] .cor-eletron .missao-icone {
+    color: var(--eletron);
+}
+
+.btn-missao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Medalhas com ícone */
+.medalha-simbolo .icone {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.1;
+}
+
+.medalha.conquistada .medalha-simbolo {
+    animation: medalha-brilho 0.6s ease-out;
+}
+
+@keyframes medalha-brilho {
+    from { transform: scale(0.6) rotate(-20deg); }
+    to   { transform: scale(1) rotate(0); }
+}
+
+/* Aprenda: ícone nos títulos de oxidação e redução */
+.lado h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lado h3 .icone {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+
+    background: var(--superficie);
+    border: 2px solid currentColor;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+/* Páginas das missões */
+.voltar-missoes {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.perfil-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.icone-pergunta-svg {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 10px;
+    color: var(--c, var(--red));
+}
+
+.dica-missao span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dica-missao span .icone {
+    color: var(--eletron);
+    stroke: currentColor;
+}
+
+:root:not([data-theme="dark"]) .dica-missao span .icone {
+    color: #b38900;
+}
+
+.quiz-rodape > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Celular: menu só com ícone + texto menor */
+@media (max-width: 720px) {
+    .menu {
+        justify-content: space-between;
+    }
+
+    .menu a {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .menu a .icone {
+        width: 22px;
+        height: 22px;
+    }
+
+    .missao-elemento .elemento-simbolo {
+        font-size: 10px !important;
+        right: 4px;
+        bottom: 3px;
+    }
+
+    .medalha-simbolo .icone {
+        width: 20px;
+        height: 20px;
+    }
+
+    .lado h3 .icone {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* o quadrinho do elemento sempre quadrado */
+.missao-elemento { height: 78px; }
+.cabecalho-missao .missao-elemento { height: 96px; }
+.cabecalho-missao .missao-elemento .missao-icone { width: 44px; height: 44px; }
+
+@media (max-width: 720px) {
+    .missao-elemento { height: 64px; }
+    .missao-elemento .missao-icone { width: 30px; height: 30px; }
+    .cabecalho-missao .missao-elemento { height: 70px; }
+    .cabecalho-missao .missao-elemento .missao-icone { width: 34px; height: 34px; }
+}

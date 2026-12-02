@@ -229,9 +229,9 @@ function atualizarPainel() {
     $("barraProgresso").style.width =
         `${(concluidas / 4) * 100}%`;
 
-    $("botaoPerfil").textContent = dados.perfil
-        ? "Meu perfil"
-        : "Criar perfil";
+    $("botaoPerfil").innerHTML =
+        `<svg class="icone" aria-hidden="true"><use href="#i-usuario"/></svg> ` +
+        (dados.perfil ? "Meu perfil" : "Criar perfil");
 }
 
 
@@ -255,16 +255,20 @@ function atualizarMissoes() {
         card.classList.toggle("bloqueada", !desbloqueada);
         card.classList.toggle("concluida", concluida);
 
+        const icone = (nome) =>
+            `<svg class="icone" aria-hidden="true"><use href="#i-${nome}"/></svg>`;
+
         if (concluida) {
-            botao.textContent = "Jogar de novo";
+            botao.innerHTML = `${icone("repetir")} Jogar de novo`;
             botao.href = `MISSOES/missao${indice + 1}.html`;
             botao.classList.add("concluida");
+            botao.classList.remove("bloqueada");
         } else if (desbloqueada) {
-            botao.textContent = "Iniciar missão";
+            botao.innerHTML = `${icone("play")} Iniciar missão`;
             botao.href = `MISSOES/missao${indice + 1}.html`;
             botao.classList.remove("bloqueada");
         } else {
-            botao.textContent = "Bloqueada";
+            botao.innerHTML = `${icone("cadeado")} Bloqueada`;
             botao.removeAttribute("href");
             botao.classList.add("bloqueada");
         }

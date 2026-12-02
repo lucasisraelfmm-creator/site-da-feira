@@ -25,19 +25,50 @@
 
 <body>
 
+<!-- ÍCONES DO SITE (desenhados em SVG; use com <svg class="icone"><use href="#i-nome"/></svg>) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-frasco" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6.5L4.3 18.6A2.2 2.2 0 0 0 6.2 22h11.6a2.2 2.2 0 0 0 1.9-3.4L14 8.5V2"/><path d="M6.8 15h10.4"/><circle cx="10" cy="18.2" r=".6" class="cheio"/><circle cx="13.6" cy="17.6" r=".9" class="cheio"/></symbol>
+    <symbol id="i-atomo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6" class="cheio"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+    <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 2.5c.6 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.4-5 0 2 .9 3.2 2.2 3.4C10.5 8.8 10 5.6 12 2.5z"/><path d="M12 21.5a2.4 2.4 0 0 1-2.4-2.4c0-1.6 1.4-2.4 2.4-4 1 1.6 2.4 2.4 2.4 4a2.4 2.4 0 0 1-2.4 2.4z"/></symbol>
+    <symbol id="i-ima" viewBox="0 0 24 24"><path d="M5 3h4v8a3 3 0 0 0 6 0V3h4v8A7 7 0 0 1 5 11z"/><path d="M5 7.5h4M15 7.5h4"/></symbol>
+    <symbol id="i-bateria" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2.2"/><path d="M22 10.5v3"/><path d="M11.8 9.2 9.4 12.3h3.2l-2.4 3"/></symbol>
+    <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></symbol>
+    <symbol id="i-medalha" viewBox="0 0 24 24"><path d="M8.6 10.3 5.5 2.5h4.2L12 8l2.3-5.5h4.2l-3.1 7.8"/><circle cx="12" cy="15.5" r="6"/><path d="m12 12.6.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z" class="cheio"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-usuario-mais" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2.5 21a7.5 7.5 0 0 1 15 0"/><path d="M19.5 7v6M16.5 10h6"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" class="cheio"/></symbol>
+    <symbol id="i-foguete" viewBox="0 0 24 24"><path d="M9.5 15.5 7 13c1.3-4.6 5.4-9.6 13.5-10.5C19.6 10.6 14.6 14.7 10 16z"/><circle cx="15" cy="9" r="1.8"/><path d="M7 13H3.5l2.5-3.5h3.5M10.5 16.5V20l3.5-2.5V14"/><path d="M5.5 16.5c-1.6 1-2 3.5-2 4 .5 0 3-.4 4-2"/></symbol>
+    <symbol id="i-lampada" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.8 6.8 0 0 0-4 12.3c.7.6 1 1.3 1 2.2h6c0-.9.3-1.6 1-2.2a6.8 6.8 0 0 0-4-12.3z"/><path d="M12 7v3.5M10.3 9h3.4"/></symbol>
+    <symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M8 21.5h8M12 16.5v5M7 3h10v6a5 5 0 0 1-10 0z"/><path d="M7 5.5H3.8a3.3 3.3 0 0 0 3.5 4.3M17 5.5h3.2a3.3 3.3 0 0 1-3.5 4.3"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+    <symbol id="i-coroa" viewBox="0 0 24 24"><path d="M3 19.5h18M4.2 16 3 6.5l5.2 4L12 4l3.8 6.5 5.2-4L19.8 16z"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="16" r="1.4" class="cheio"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.8 4.8L19.5 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-repetir" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
+    <symbol id="i-bandeira" viewBox="0 0 24 24"><path d="M5 21.5V3.5M5 4h12.5l-2.5 4.5 2.5 4.5H5"/></symbol>
+    <symbol id="i-podio" viewBox="0 0 24 24"><path d="M2.5 21.5h19M9 21.5v-12h6v12M3 21.5v-7.5h6M15 21.5v-5h6v5"/><path d="m12 2.8.7 1.4 1.5.2-1.1 1 .3 1.6-1.4-.7-1.4.7.3-1.6-1.1-1 1.5-.2z" class="cheio"/></symbol>
+    <symbol id="i-livro" viewBox="0 0 24 24"><path d="M2.5 5.2c3.2-1.7 6.6-1.7 9.5.6 2.9-2.3 6.3-2.3 9.5-.6v14c-3.2-1.7-6.6-1.7-9.5.6-2.9-2.3-6.3-2.3-9.5-.6z"/><path d="M12 5.8v14"/></symbol>
+    <symbol id="i-seta-esquerda" viewBox="0 0 24 24"><path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5"/></symbol>
+    <symbol id="i-seta-direita" viewBox="0 0 24 24"><path d="M4 12h15.5M13.5 5.5 20 12l-6.5 6.5"/></symbol>
+    <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-pergunta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.6" r=".9" class="cheio"/></symbol>
+    <symbol id="i-eletron" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8"/></symbol>
+</svg>
+
     <a class="pular-conteudo" href="#missoes">Pular para as missões</a>
 
     <!-- CABEÇALHO -->
     <header class="cabecalho">
         <a href="index.html" class="logo" aria-label="REDOX Quest, página inicial">
-            <span class="logo-simbolo" aria-hidden="true">Rx</span>
+            <span class="logo-simbolo" aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="#i-frasco"/></svg></span>
             <span class="logo-nome">REDOX Quest</span>
         </a>
 
         <nav class="menu" aria-label="Seções">
-            <a href="#missoes">Missões</a>
-            <a href="#ranking">Ranking</a>
-            <a href="#aprenda">Aprenda</a>
+            <a href="#missoes"><svg class="icone" aria-hidden="true"><use href="#i-bandeira"/></svg><span>Missões</span></a>
+            <a href="#ranking"><svg class="icone" aria-hidden="true"><use href="#i-podio"/></svg><span>Ranking</span></a>
+            <a href="#aprenda"><svg class="icone" aria-hidden="true"><use href="#i-livro"/></svg><span>Aprenda</span></a>
         </nav>
 
         <div class="acoes-cabecalho">
@@ -70,12 +101,8 @@
                 </p>
 
                 <div class="inicio-botoes">
-                    <a href="#missoes" class="botao-principal" id="botaoComecar">
-                        Começar a jogar
-                    </a>
-                    <a href="#aprenda" class="botao-secundario">
-                        Ver o conteúdo
-                    </a>
+                    <a href="#missoes" class="botao-principal" id="botaoComecar"><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg> Começar a jogar</a>
+                    <a href="#aprenda" class="botao-secundario"><svg class="icone" aria-hidden="true"><use href="#i-livro"/></svg> Ver o conteúdo</a>
                 </div>
             </div>
 
@@ -124,7 +151,7 @@
 
             <dl class="cracha-dados">
                 <div>
-                    <dt>Experiência</dt>
+                    <dt><svg class="icone" aria-hidden="true"><use href="#i-raio"/></svg> Experiência</dt>
                     <dd id="xpJogador">0 XP</dd>
                 </div>
                 <div hidden>
@@ -132,7 +159,7 @@
                     <dd id="sequencia">0</dd>
                 </div>
                 <div>
-                    <dt>Medalhas</dt>
+                    <dt><svg class="icone" aria-hidden="true"><use href="#i-medalha"/></svg> Medalhas</dt>
                     <dd id="totalMedalhas">0</dd>
                 </div>
             </dl>
@@ -147,9 +174,7 @@
                 </div>
             </div>
 
-            <button id="editarPerfil" class="botao-editar" type="button">
-                Editar perfil
-            </button>
+            <button id="editarPerfil" class="botao-editar" type="button"><svg class="icone" aria-hidden="true"><use href="#i-lapis"/></svg> Editar perfil</button>
 
         </section>
 
@@ -158,7 +183,7 @@
         <section class="secao" id="missoes">
 
             <div class="titulo-secao">
-                <h2>Escolha sua missão</h2>
+                <h2><svg class="icone icone-titulo" aria-hidden="true"><use href="#i-bandeira"/></svg>Escolha sua missão</h2>
                 <p>Termine uma para liberar a próxima.</p>
             </div>
 
@@ -168,6 +193,7 @@
                     <div class="missao-elemento">
                         <span class="elemento-numero">1</span>
                         <span class="elemento-simbolo">e⁻</span>
+                        <svg class="icone missao-icone" aria-hidden="true"><use href="#i-atomo"/></svg>
                     </div>
                     <h3>O mundo dos elétrons</h3>
                     <p class="missao-info">3 perguntas</p>
@@ -178,6 +204,7 @@
                     <div class="missao-elemento">
                         <span class="elemento-numero">2</span>
                         <span class="elemento-simbolo">Ox</span>
+                        <svg class="icone missao-icone" aria-hidden="true"><use href="#i-fogo"/></svg>
                     </div>
                     <h3>Perdendo elétrons</h3>
                     <p class="missao-info">3 perguntas</p>
@@ -188,6 +215,7 @@
                     <div class="missao-elemento">
                         <span class="elemento-numero">3</span>
                         <span class="elemento-simbolo">Rd</span>
+                        <svg class="icone missao-icone" aria-hidden="true"><use href="#i-ima"/></svg>
                     </div>
                     <h3>Recebendo elétrons</h3>
                     <p class="missao-info">3 perguntas</p>
@@ -198,6 +226,7 @@
                     <div class="missao-elemento">
                         <span class="elemento-numero">4</span>
                         <span class="elemento-simbolo">Li</span>
+                        <svg class="icone missao-icone" aria-hidden="true"><use href="#i-bateria"/></svg>
                     </div>
                     <h3>REDOX na tecnologia</h3>
                     <p class="missao-info">3 perguntas</p>
@@ -214,7 +243,7 @@
 
             <section id="ranking" class="bloco-ranking">
                 <div class="titulo-secao titulo-esquerda">
-                    <h2>Ranking</h2>
+                    <h2><svg class="icone icone-titulo" aria-hidden="true"><use href="#i-podio"/></svg>Ranking</h2>
                 </div>
 
                 <div class="ranking-lista" id="listaRanking">
@@ -224,55 +253,55 @@
 
             <section id="medalhas" class="bloco-medalhas">
                 <div class="titulo-secao titulo-esquerda">
-                    <h2>Medalhas</h2>
+                    <h2><svg class="icone icone-titulo" aria-hidden="true"><use href="#i-medalha"/></svg>Medalhas</h2>
                 </div>
 
                 <div class="grade-medalhas" id="gradeMedalhas">
 
                     <div class="medalha bloqueada" data-medalha="perfil">
-                        <span class="medalha-simbolo">Pp</span>
+                        <span class="medalha-simbolo"><svg class="icone" aria-hidden="true"><use href="#i-usuario-mais"/></svg></span>
                         <h3>Primeiro passo</h3>
                         <small>Bloqueada</small>
                     </div>
 
                     <div class="medalha bloqueada" data-medalha="primeiro_acerto">
-                        <span class="medalha-simbolo">Ac</span>
+                        <span class="medalha-simbolo"><svg class="icone" aria-hidden="true"><use href="#i-alvo"/></svg></span>
                         <h3>Primeiro acerto</h3>
                         <small>Bloqueada</small>
                     </div>
 
                     <div class="medalha bloqueada" data-medalha="primeira_missao">
-                        <span class="medalha-simbolo">Ex</span>
+                        <span class="medalha-simbolo"><svg class="icone" aria-hidden="true"><use href="#i-foguete"/></svg></span>
                         <h3>Explorador</h3>
                         <small>Bloqueada</small>
                     </div>
 
                     <div class="medalha bloqueada" data-medalha="cinco_acertos">
-                        <span class="medalha-simbolo">Mb</span>
+                        <span class="medalha-simbolo"><svg class="icone" aria-hidden="true"><use href="#i-lampada"/></svg></span>
                         <h3>Mente brilhante</h3>
                         <small>Bloqueada</small>
                     </div>
 
                     <div class="medalha bloqueada" data-medalha="cem_xp">
-                        <span class="medalha-simbolo">Cx</span>
+                        <span class="medalha-simbolo"><svg class="icone" aria-hidden="true"><use href="#i-raio"/></svg></span>
                         <h3>Centurião XP</h3>
                         <small>Bloqueada</small>
                     </div>
 
                     <div class="medalha bloqueada" data-medalha="tres_missoes">
-                        <span class="medalha-simbolo">Ql</span>
+                        <span class="medalha-simbolo"><svg class="icone" aria-hidden="true"><use href="#i-trofeu"/></svg></span>
                         <h3>Quase lá</h3>
                         <small>Bloqueada</small>
                     </div>
 
                     <div class="medalha bloqueada" data-medalha="dez_acertos">
-                        <span class="medalha-simbolo">Es</span>
+                        <span class="medalha-simbolo"><svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg></span>
                         <h3>Especialista</h3>
                         <small>Bloqueada</small>
                     </div>
 
                     <div class="medalha bloqueada" data-medalha="todas_missoes">
-                        <span class="medalha-simbolo">Mr</span>
+                        <span class="medalha-simbolo"><svg class="icone" aria-hidden="true"><use href="#i-coroa"/></svg></span>
                         <h3>Mestre REDOX</h3>
                         <small>Bloqueada</small>
                     </div>
@@ -287,14 +316,14 @@
         <section class="secao" id="aprenda">
 
             <div class="titulo-secao">
-                <h2>O que é REDOX?</h2>
+                <h2><svg class="icone icone-titulo" aria-hidden="true"><use href="#i-atomo"/></svg>O que é REDOX?</h2>
                 <p>Um perde elétrons, o outro ganha. Sempre juntos.</p>
             </div>
 
             <div class="comparacao">
 
                 <article class="lado lado-ox">
-                    <h3>Oxidação</h3>
+                    <h3><svg class="icone" aria-hidden="true"><use href="#i-fogo"/></svg> Oxidação</h3>
                     <p class="lado-regra">Perde elétrons. O NOX <strong>aumenta</strong>.</p>
                     <p class="lado-equacao">Fe → Fe²⁺ + 2e⁻</p>
                 </article>
@@ -304,7 +333,7 @@
                 </div>
 
                 <article class="lado lado-red">
-                    <h3>Redução</h3>
+                    <h3><svg class="icone" aria-hidden="true"><use href="#i-ima"/></svg> Redução</h3>
                     <p class="lado-regra">Recebe elétrons. O NOX <strong>diminui</strong>.</p>
                     <p class="lado-equacao">Cu²⁺ + 2e⁻ → Cu</p>
                 </article>
@@ -319,7 +348,7 @@
     <!-- RODAPÉ -->
     <footer class="rodape">
         <a href="#inicio" class="logo">
-            <span class="logo-simbolo" aria-hidden="true">Rx</span>
+            <span class="logo-simbolo" aria-hidden="true"><svg class="icone" aria-hidden="true"><use href="#i-frasco"/></svg></span>
             <span class="logo-nome">REDOX Quest</span>
         </a>
         <p>Projeto educativo sobre oxidação e redução.</p>
