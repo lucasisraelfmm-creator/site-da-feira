@@ -475,12 +475,33 @@
             <button class="fechar-modal" id="fecharPerfil" type="button" aria-label="Fechar">×</button>
 
             <h2 id="tituloModal">Crie seu perfil!</h2>
-            <p>Escolha um nome e um avatar para entrar no laboratório.</p>
+            <p>Escolha um nome, seu curso e um avatar para entrar no laboratório.</p>
 
             <form id="formPerfil">
                 <label for="campoNome">Nome do jogador</label>
                 <input type="text" id="campoNome" maxlength="20"
                        placeholder="Como quer ser chamado?" required>
+
+                <div class="campos-curso">
+                    <div>
+                        <label for="campoCurso">Curso</label>
+                        <select id="campoCurso" required>
+                            <option value="" disabled selected>Escolha seu curso</option>
+                            <option value="info">Informática</option>
+                            <option value="log">Logística</option>
+                            <option value="edf">Edificações</option>
+                            <option value="dcc">Desenho de Construção Civil (DCC)</option>
+                            <option value="docente">Sou docente</option>
+                            <option value="visitante">Sou visitante</option>
+                        </select>
+                    </div>
+                    <div id="caixaSemestre">
+                        <label for="campoSemestre">Semestre</label>
+                        <select id="campoSemestre" required disabled>
+                            <option value="" disabled selected>Escolha o curso</option>
+                        </select>
+                    </div>
+                </div>
 
                 <span class="rotulo">Avatar</span>
                 <div class="selecao-avatares">

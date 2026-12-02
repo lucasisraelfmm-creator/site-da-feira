@@ -67,6 +67,45 @@ function salvarDados() {
 
 let avatarEscolhido = "👩‍🔬";
 
+// Cursos e semestres de cada um
+const CURSOS = {
+    info: { nome: "Informática", semestres: [1, 2, 3, 4] },
+    log: { nome: "Logística", semestres: [1, 2, 3, 4, 5, 6] },
+    edf: { nome: "Edificações", semestres: [1, 2, 3, 4, 5, 6] },
+    dcc: { nome: "DCC", semestres: [5, 6] },
+    docente: { nome: "Docente", semestres: [] },
+    visitante: { nome: "Visitante", semestres: [] }
+};
+
+const campoCurso = $("campoCurso");
+const campoSemestre = $("campoSemestre");
+
+function preencherSemestres(curso, semestreEscolhido) {
+    const info = CURSOS[curso];
+    const visitante = curso === "visitante" || curso === "docente";   // sem semestre
+
+    $("caixaSemestre").hidden = visitante;
+    campoSemestre.disabled = !info || visitante;
+    campoSemestre.required = !visitante;
+
+    campoSemestre.innerHTML = info && !visitante
+        ? `<option value="" disabled ${semestreEscolhido ? "" : "selected"}>Escolha o semestre</option>` +
+          info.semestres.map(n =>
+              `<option value="${n}" ${n === semestreEscolhido ? "selected" : ""}>${n}º semestre</option>`
+          ).join("")
+        : `<option value="" disabled selected>Escolha o curso</option>`;
+}
+
+if (campoCurso) {
+    campoCurso.addEventListener("change", () => preencherSemestres(campoCurso.value, null));
+}
+
+function textoCurso(perfil) {
+    if (!perfil || !CURSOS[perfil.curso]) return "";
+    if (!CURSOS[perfil.curso].semestres.length) return CURSOS[perfil.curso].nome;
+    return `${perfil.semestre}º ${CURSOS[perfil.curso].nome}`;
+}
+
 const modal = $("modalPerfil");
 const formulario = $("formPerfil");
 const campoNome = $("campoNome");
@@ -77,9 +116,13 @@ function abrirModal() {
     if (dados.perfil) {
         campoNome.value = dados.perfil.nome;
         avatarEscolhido = dados.perfil.avatar;
+        campoCurso.value = CURSOS[dados.perfil.curso] ? dados.perfil.curso : "";
+        preencherSemestres(campoCurso.value, dados.perfil.semestre || null);
     } else {
         campoNome.value = "";
         avatarEscolhido = "👩‍🔬";
+        campoCurso.value = "";
+        preencherSemestres("", null);
     }
 
     atualizarSelecaoAvatar();
@@ -134,9 +177,26 @@ if (formulario) {
             return;
         }
 
+        const curso = campoCurso.value;
+        const semestre = Number(campoSemestre.value) || null;
+
+        if (!CURSOS[curso]) {
+            mostrarNotificacao("Escolha o seu curso.");
+            return;
+        }
+
+        const temSemestre = CURSOS[curso].semestres.length > 0;
+
+        if (temSemestre && !CURSOS[curso].semestres.includes(semestre)) {
+            mostrarNotificacao("Escolha o seu semestre.");
+            return;
+        }
+
         dados.perfil = {
             nome: nome,
-            avatar: avatarEscolhido
+            avatar: avatarEscolhido,
+            curso: curso,
+            semestre: temSemestre ? semestre : null
         };
 
         salvarDados();
@@ -213,8 +273,9 @@ function atualizarPainel() {
     $("nomeJogador").textContent = nome;
     $("avatarPainel").textContent = avatar;
 
+    const curso = textoCurso(dados.perfil);
     $("nivelJogador").textContent =
-        `Nível ${nivel} — ${nomeNivel(nivel)}`;
+        `Nível ${nivel} — ${nomeNivel(nivel)}` + (curso ? ` · ${curso}` : "");
 
     $("xpJogador").textContent = `${dados.xp} XP`;
 

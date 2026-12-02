@@ -180,13 +180,25 @@
         desenhar();
     }
 
+    // Quem é do 4º semestre de Informática leva zoeira quando erra
+    function eh4Info() {
+        try {
+            const p = JSON.parse(localStorage.getItem("redoxQuestDados")).perfil;
+            return p.curso === "info" && Number(p.semestre) === 4;
+        } catch (e) {
+            return false;
+        }
+    }
+
     function errar(mensagem) {
         estado.bloqueado = true;
         desenhar();
         bancada.classList.add("errou");
         dica.textContent = "Ops! Algo deu errado.";
         setTimeout(() => {
-            erroTexto.textContent = mensagem;
+            const zoeira = eh4Info();
+            $("erroTitulo").textContent = zoeira ? "Burro(a) demais! 🤡" : "Errado!";
+            erroTexto.textContent = (zoeira ? "Do 4º de Informática e errou isso? " : "") + mensagem;
             telaErro.hidden = false;
             $("botaoRefazerErro").focus();
         }, semAnimacao ? 0 : 550);

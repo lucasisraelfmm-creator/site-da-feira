@@ -371,6 +371,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let dados = carregarDados();
 
+    // Quem é do 4º semestre de Informática leva zoeira quando erra
+    const eh4Info = () => !!dados.perfil && dados.perfil.curso === "info" && Number(dados.perfil.semestre) === 4;
+
     if (!Number.isInteger(indice) || !missoes[indice]) {
         window.location.replace("../index.html");
         return;
@@ -556,7 +559,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             feedbackElemento.className = "feedback-quiz erro";
             feedbackElemento.innerHTML =
-                `<strong>💡 Vamos aprender!</strong>
+                `<strong>${eh4Info()
+                    ? "🤡 Do 4º de Informática e errou isso? Burro(a) demais!"
+                    : "💡 Vamos aprender!"}</strong>
                  <p>${pergunta.explicacao}</p>
                  <p><strong>Resposta correta:</strong> ${pergunta.opcoes[pergunta.correta]}</p>`;
         }

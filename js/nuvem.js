@@ -100,7 +100,7 @@ function ouvirMeuPerfil() {
         const n = foto.data();
         const novo = {
             ...(local || {}),
-            perfil: { nome: n.nome, avatar: n.avatar },
+            perfil: { ...((local && local.perfil) || {}), nome: n.nome, avatar: n.avatar },
             xp: n.xp || 0,
             respostasCorretas: n.respostasCorretas || 0,
             respostasRespondidas: n.respostasRespondidas || 0,
