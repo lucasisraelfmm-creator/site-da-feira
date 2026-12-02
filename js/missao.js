@@ -132,6 +132,66 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Ganhar elétrons e formar ânions", "Perder elétrons e formar cátions", "Perder prótons", "Virar gases nobres"],
                     correta: 0,
                     explicacao: "Os não metais têm a última camada quase cheia e tendem a ganhar elétrons, virando íons negativos."
+                },
+                {
+                    pergunta: "Quem descobriu o elétron, em 1897?",
+                    opcoes: ["J. J. Thomson", "Isaac Newton", "Albert Einstein", "Charles Darwin"],
+                    correta: 0,
+                    explicacao: "O físico inglês J. J. Thomson descobriu o elétron estudando raios em tubos de vidro, em 1897."
+                },
+                {
+                    pergunta: "O número atômico (Z) de um elemento indica o número de:",
+                    opcoes: ["Prótons no núcleo", "Nêutrons no núcleo", "Moléculas", "Ligações químicas"],
+                    correta: 0,
+                    explicacao: "O número atômico é a quantidade de prótons. É ele que define qual elemento é o átomo."
+                },
+                {
+                    pergunta: "O magnésio tem 12 prótons. Quantos elétrons tem o íon Mg²⁺?",
+                    opcoes: ["10", "12", "14", "2"],
+                    correta: 0,
+                    explicacao: "A carga 2+ mostra que o magnésio perdeu 2 elétrons: 12 − 2 = 10."
+                },
+                {
+                    pergunta: "O enxofre tem 16 prótons. Quantos elétrons tem o íon S²⁻?",
+                    opcoes: ["18", "16", "14", "32"],
+                    correta: 0,
+                    explicacao: "A carga 2− mostra que o enxofre ganhou 2 elétrons: 16 + 2 = 18."
+                },
+                {
+                    pergunta: "Como se chama um íon com carga negativa?",
+                    opcoes: ["Ânion", "Cátion", "Próton", "Isótopo"],
+                    correta: 0,
+                    explicacao: "Ânion é o íon negativo, formado quando o átomo ganha elétrons. O positivo se chama cátion."
+                },
+                {
+                    pergunta: "Os gases nobres (como hélio e neônio) quase não reagem porque:",
+                    opcoes: ["Têm a camada de valência completa e não precisam ganhar nem perder elétrons", "Não têm elétrons", "São muito pesados", "Só existem no espaço"],
+                    correta: 0,
+                    explicacao: "Com a última camada completa, os gases nobres já são estáveis e quase não trocam elétrons."
+                },
+                {
+                    pergunta: "Na formação do sal de cozinha (NaCl), o que acontece?",
+                    opcoes: ["O sódio transfere um elétron para o cloro", "O cloro transfere um elétron para o sódio", "Os dois perdem elétrons", "Nenhum elétron se move"],
+                    correta: 0,
+                    explicacao: "O sódio perde 1 elétron (vira Na⁺) e o cloro ganha esse elétron (vira Cl⁻). É uma ligação iônica."
+                },
+                {
+                    pergunta: "A corrente elétrica num fio de metal é formada pelo movimento de:",
+                    opcoes: ["Elétrons", "Prótons", "Nêutrons", "Núcleos"],
+                    correta: 0,
+                    explicacao: "Nos metais, alguns elétrons ficam livres e andam pelo fio. Esse fluxo de elétrons é a corrente elétrica."
+                },
+                {
+                    pergunta: "Quantos elétrons cabem, no máximo, na primeira camada (camada K) de um átomo?",
+                    opcoes: ["2", "8", "18", "32"],
+                    correta: 0,
+                    explicacao: "A camada K, a mais próxima do núcleo, comporta no máximo 2 elétrons."
+                },
+                {
+                    pergunta: "O ferro forma os íons Fe²⁺ e Fe³⁺. Qual deles perdeu mais elétrons?",
+                    opcoes: ["Fe³⁺", "Fe²⁺", "Os dois perderam igual", "Nenhum perdeu elétrons"],
+                    correta: 0,
+                    explicacao: "O Fe³⁺ perdeu 3 elétrons e o Fe²⁺ perdeu 2. Quanto maior a carga positiva, mais elétrons saíram."
                 }
             ]
         },
@@ -257,6 +317,66 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["O lítio perdeu 1 elétron e oxidou", "O lítio ganhou 1 elétron e reduziu", "O lítio ganhou 1 próton", "Nada, é a mesma coisa"],
                     correta: 0,
                     explicacao: "Li → Li⁺ + e⁻. Perder elétron é oxidação, e o NOX vai de 0 para +1."
+                },
+                {
+                    pergunta: "Na semirreação Fe → Fe²⁺ + 2e⁻, o ferro:",
+                    opcoes: ["Perdeu 2 elétrons e oxidou", "Ganhou 2 elétrons e reduziu", "Ganhou 2 prótons", "Não mudou"],
+                    correta: 0,
+                    explicacao: "Os 2 elétrons aparecem depois da seta: o ferro perdeu elétrons. O NOX foi de 0 para +2."
+                },
+                {
+                    pergunta: "Na semirreação 2O²⁻ → O₂ + 4e⁻, o NOX do oxigênio vai de:",
+                    opcoes: ["−2 para 0", "0 para −2", "+2 para 0", "−2 para −4"],
+                    correta: 0,
+                    explicacao: "O O²⁻ tem NOX −2 e o O₂ (substância simples) tem NOX 0. O NOX subiu: o oxigênio oxidou."
+                },
+                {
+                    pergunta: "Qual destes processos NÃO é uma oxidação?",
+                    opcoes: ["Gelo derretendo", "Ferro enferrujando", "Papel queimando", "Maçã cortada escurecendo"],
+                    correta: 0,
+                    explicacao: "Gelo derretendo é só mudança de estado físico: a água continua sendo água. Os outros são reações de oxidação."
+                },
+                {
+                    pergunta: "A palavra \"oxidação\" vem do nome de qual elemento?",
+                    opcoes: ["Oxigênio", "Ósmio", "Ouro", "Hidrogênio"],
+                    correta: 0,
+                    explicacao: "No começo, \"oxidação\" era só reagir com oxigênio. Hoje o nome vale para qualquer perda de elétrons."
+                },
+                {
+                    pergunta: "Oxidação só acontece quando tem oxigênio?",
+                    opcoes: ["Não, qualquer perda de elétrons é oxidação", "Sim, sempre precisa de oxigênio", "Só acontece com metais", "Só acontece dentro da água"],
+                    correta: 0,
+                    explicacao: "Exemplo sem oxigênio: Na + Cl → NaCl. O sódio perde elétron para o cloro e oxida."
+                },
+                {
+                    pergunta: "Por que a palha de aço enferruja mais rápido que um prego?",
+                    opcoes: ["Os fios finos têm muito mais superfície em contato com o ar e a umidade", "Ela é feita de ouro", "Ela é mais pesada", "Ela não tem ferro"],
+                    correta: 0,
+                    explicacao: "Quanto maior a superfície exposta, mais ferro fica em contato com oxigênio e água, e mais rápido ele oxida."
+                },
+                {
+                    pergunta: "Na reação 4Fe + 3O₂ → 2Fe₂O₃, o NOX do ferro vai de:",
+                    opcoes: ["0 para +3", "+3 para 0", "0 para +2", "+2 para +3"],
+                    correta: 0,
+                    explicacao: "O ferro metálico tem NOX 0 e no Fe₂O₃ tem +3. Ele perdeu 3 elétrons por átomo: oxidação."
+                },
+                {
+                    pergunta: "O alumínio não se desfaz de ferrugem como o ferro porque:",
+                    opcoes: ["Forma uma camada fina de óxido que protege o metal por baixo", "Nunca oxida", "Já vem pintado de fábrica", "É um gás"],
+                    correta: 0,
+                    explicacao: "O alumínio oxida, mas a camada de Al₂O₃ fica grudada e bem fechada, protegendo o resto do metal."
+                },
+                {
+                    pergunta: "Quando um metal oxida, ele geralmente vira:",
+                    opcoes: ["Um íon positivo (cátion)", "Um íon negativo (ânion)", "Um gás nobre", "Um nêutron"],
+                    correta: 0,
+                    explicacao: "O metal perde elétrons, fica com mais prótons que elétrons e vira cátion."
+                },
+                {
+                    pergunta: "Na semirreação Sn²⁺ → Sn⁴⁺ + 2e⁻, o estanho:",
+                    opcoes: ["Oxidou: o NOX foi de +2 para +4", "Reduziu: o NOX foi de +4 para +2", "Ganhou 2 elétrons", "Não mudou"],
+                    correta: 0,
+                    explicacao: "Um íon também pode oxidar: o Sn²⁺ perde mais 2 elétrons e vira Sn⁴⁺."
                 }
             ]
         },
@@ -382,6 +502,66 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Ela é reduzida de volta a prata metálica", "Ela é oxidada ainda mais", "Ela derrete", "Ela vira alumínio"],
                     correta: 0,
                     explicacao: "O escurecido é sulfeto de prata. O alumínio entrega elétrons e a prata volta a ser metal: o alumínio oxida e a prata reduz."
+                },
+                {
+                    pergunta: "Na semirreação O₂ + 4e⁻ → 2O²⁻, o oxigênio:",
+                    opcoes: ["Reduziu: o NOX foi de 0 para −2", "Oxidou: o NOX foi de 0 para +2", "Perdeu elétrons", "Não mudou"],
+                    correta: 0,
+                    explicacao: "O O₂ recebe elétrons, por isso eles aparecem antes da seta. O NOX cai de 0 para −2: redução."
+                },
+                {
+                    pergunta: "Na reação 2Na + Cl₂ → 2NaCl, quem é o agente redutor?",
+                    opcoes: ["Na", "Cl₂", "NaCl", "Nenhum"],
+                    correta: 0,
+                    explicacao: "O sódio perde elétrons (oxida) e faz o cloro reduzir. Quem oxida é o agente redutor."
+                },
+                {
+                    pergunta: "Na reação CuO + H₂ → Cu + H₂O, o cobre:",
+                    opcoes: ["Reduziu: o NOX foi de +2 para 0", "Oxidou: o NOX foi de 0 para +2", "Não mudou de NOX", "Virou hidrogênio"],
+                    correta: 0,
+                    explicacao: "No CuO o cobre tem +2. Ele recebe elétrons do hidrogênio e vira cobre metálico (0)."
+                },
+                {
+                    pergunta: "Um jeito fácil de lembrar: na REDUÇÃO, o NOX:",
+                    opcoes: ["Diminui (reduz)", "Aumenta", "Fica igual", "Vira sempre zero"],
+                    correta: 0,
+                    explicacao: "Ganhar elétrons (negativos) faz o NOX diminuir. Redução = o NOX reduz."
+                },
+                {
+                    pergunta: "Um fio de cobre numa solução de nitrato de prata (AgNO₃) fica coberto de cristais brilhantes. Eles são:",
+                    opcoes: ["Prata metálica, formada pela redução do Ag⁺", "Ferrugem", "Sal de cozinha", "Gelo"],
+                    correta: 0,
+                    explicacao: "O cobre entrega elétrons aos íons Ag⁺, que reduzem e viram prata metálica sobre o fio."
+                },
+                {
+                    pergunta: "Por que o cobre consegue reduzir o Ag⁺, mas a prata não consegue reduzir o Cu²⁺?",
+                    opcoes: ["O cobre perde elétrons com mais facilidade que a prata", "A prata é mais leve", "O cobre é mais caro", "Os dois reagem igual"],
+                    correta: 0,
+                    explicacao: "O cobre é mais reativo que a prata. Por isso ele cede elétrons para o Ag⁺, e não o contrário."
+                },
+                {
+                    pergunta: "Na reação Zn + 2Ag⁺ → Zn²⁺ + 2Ag, quantos elétrons o zinco entrega no total?",
+                    opcoes: ["2", "1", "4", "0"],
+                    correta: 0,
+                    explicacao: "O zinco vira Zn²⁺, então perde 2 elétrons. Cada Ag⁺ recebe 1, e por isso são 2 íons de prata."
+                },
+                {
+                    pergunta: "O agente oxidante é a espécie que:",
+                    opcoes: ["Recebe elétrons e sofre redução", "Perde elétrons e sofre oxidação", "Não participa da reação", "Só existe em pilhas"],
+                    correta: 0,
+                    explicacao: "O oxidante \"rouba\" elétrons do outro, fazendo ele oxidar. Ao receber esses elétrons, o próprio oxidante reduz."
+                },
+                {
+                    pergunta: "Nas fotos antigas de filme, a imagem aparecia porque os íons de prata (Ag⁺):",
+                    opcoes: ["Eram reduzidos a prata metálica, que é escura", "Eram oxidados a Ag²⁺", "Viravam ouro", "Evaporavam"],
+                    correta: 0,
+                    explicacao: "A luz e o revelador faziam o Ag⁺ receber elétrons e virar prata metálica em grãos escuros, formando a imagem."
+                },
+                {
+                    pergunta: "Se o NOX do nitrogênio vai de +5 para +2, ele:",
+                    opcoes: ["Reduziu, ganhando 3 elétrons", "Oxidou, perdendo 3 elétrons", "Reduziu, ganhando 7 elétrons", "Não sofreu REDOX"],
+                    correta: 0,
+                    explicacao: "O NOX caiu 3 unidades (de +5 para +2), então cada nitrogênio recebeu 3 elétrons."
                 }
             ]
         },
@@ -507,6 +687,66 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Eletrólise, que gasta muita energia elétrica", "Só fogo de lenha", "Fotossíntese", "Ímãs"],
                     correta: 0,
                     explicacao: "Os íons Al³⁺ da bauxita são reduzidos a alumínio metálico por eletrólise. Por isso reciclar latinhas economiza muita energia."
+                },
+                {
+                    pergunta: "Na pilha de Daniell, a placa de cobre deve ficar mergulhada em:",
+                    opcoes: ["Solução de CuSO₄ (sulfato de cobre)", "Solução de ZnSO₄ (sulfato de zinco)", "Óleo", "Álcool"],
+                    correta: 0,
+                    explicacao: "O cobre fica na solução do próprio íon, o Cu²⁺. É ali que os íons recebem elétrons e viram cobre."
+                },
+                {
+                    pergunta: "Por que a placa de zinco não pode ficar na solução de CuSO₄ numa pilha?",
+                    opcoes: ["Ele reagiria direto com o Cu²⁺ e os elétrons não passariam pelo fio", "Ele derreteria", "Ele viraria prata", "Nada aconteceria"],
+                    correta: 0,
+                    explicacao: "Se o zinco encosta no Cu²⁺, a troca de elétrons acontece ali mesmo, sem passar pelo fio. A energia vira só calor."
+                },
+                {
+                    pergunta: "Na pilha de Daniell, por que a solução de CuSO₄ fica mais clara com o tempo?",
+                    opcoes: ["Os íons Cu²⁺ estão sendo reduzidos a cobre metálico", "O zinco tinge a água", "A água evapora", "A ponte salina tira a cor"],
+                    correta: 0,
+                    explicacao: "A cor azul vem do Cu²⁺. Conforme ele vira cobre na placa, sobra menos íon na solução."
+                },
+                {
+                    pergunta: "O que fica dentro de uma ponte salina?",
+                    opcoes: ["Uma solução de sal, como KNO₃ ou KCl", "Só água pura", "Óleo", "Um fio de cobre"],
+                    correta: 0,
+                    explicacao: "A ponte tem um sal dissolvido (muitas vezes em gel) que fornece íons para equilibrar as cargas."
+                },
+                {
+                    pergunta: "Como se chama a pilha com dois metais em soluções separadas, ligados por fio e ponte salina?",
+                    opcoes: ["Pilha galvânica (ou voltaica)", "Pilha solar", "Gerador eólico", "Ímã"],
+                    correta: 0,
+                    explicacao: "A pilha galvânica transforma a energia de uma reação REDOX espontânea em energia elétrica."
+                },
+                {
+                    pergunta: "Quem inventou a primeira pilha elétrica, em 1800?",
+                    opcoes: ["Alessandro Volta", "Thomas Edison", "Marie Curie", "Isaac Newton"],
+                    correta: 0,
+                    explicacao: "O italiano Alessandro Volta empilhou discos de zinco e cobre separados por pano molhado em salmoura. Por isso o nome \"pilha\"."
+                },
+                {
+                    pergunta: "A unidade volt (V), que mede a tensão de uma pilha, homenageia:",
+                    opcoes: ["Alessandro Volta", "James Watt", "André-Marie Ampère", "Galileu Galilei"],
+                    correta: 0,
+                    explicacao: "O volt leva o nome de Volta, o inventor da pilha."
+                },
+                {
+                    pergunta: "A bateria do carro recarrega quando o motor está ligado porque:",
+                    opcoes: ["A energia do motor faz a reação REDOX andar ao contrário", "A bateria recebe gasolina", "O chumbo vira lítio", "Ela não recarrega"],
+                    correta: 0,
+                    explicacao: "O alternador manda corrente para a bateria e força a reação ao contrário, refazendo os reagentes."
+                },
+                {
+                    pergunta: "Na eletrólise da água, que gases são produzidos?",
+                    opcoes: ["Hidrogênio (H₂) e oxigênio (O₂)", "Gás carbônico e nitrogênio", "Só vapor de água", "Cloro e hélio"],
+                    correta: 0,
+                    explicacao: "A corrente elétrica separa a água: o hidrogênio reduz e forma H₂, e o oxigênio oxida e forma O₂."
+                },
+                {
+                    pergunta: "Uma célula a combustível de hidrogênio, usada em alguns ônibus, gera eletricidade e solta:",
+                    opcoes: ["Água", "Fumaça preta", "Gás carbônico", "Gasolina"],
+                    correta: 0,
+                    explicacao: "O H₂ oxida e o O₂ reduz, formando água. Por isso é considerada uma energia limpa."
                 }
             ]
         },
@@ -632,6 +872,66 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["+1 para 0", "0 para +1", "−1 para 0", "+1 para +2"],
                     correta: 0,
                     explicacao: "No HCl o hidrogênio tem +1. No H₂ (substância simples) tem 0. O NOX caiu: o hidrogênio reduziu."
+                },
+                {
+                    pergunta: "Qual é o NOX do carbono no monóxido de carbono, CO?",
+                    opcoes: ["+2", "+4", "−2", "0"],
+                    correta: 0,
+                    explicacao: "O oxigênio vale −2. Para a soma dar zero, o carbono tem NOX +2."
+                },
+                {
+                    pergunta: "Qual é o NOX do fósforo no ácido fosfórico, H₃PO₄?",
+                    opcoes: ["+5", "+3", "−3", "+8"],
+                    correta: 0,
+                    explicacao: "H: 3 × +1 = +3. O: 4 × −2 = −8. +3 + P − 8 = 0, então P = +5."
+                },
+                {
+                    pergunta: "Qual é o NOX do cobre no sulfato de cobre, CuSO₄?",
+                    opcoes: ["+2", "+1", "+6", "0"],
+                    correta: 0,
+                    explicacao: "O sulfato (SO₄²⁻) tem carga −2. Para o composto ser neutro, o cobre tem NOX +2."
+                },
+                {
+                    pergunta: "Qual é o NOX do cloro no ácido perclórico, HClO₄?",
+                    opcoes: ["+7", "+1", "−1", "+4"],
+                    correta: 0,
+                    explicacao: "H = +1 e O: 4 × −2 = −8. +1 + Cl − 8 = 0, então Cl = +7."
+                },
+                {
+                    pergunta: "Qual é o NOX do nitrogênio no íon nitrato, NO₃⁻?",
+                    opcoes: ["+5", "+3", "−1", "+6"],
+                    correta: 0,
+                    explicacao: "O: 3 × −2 = −6. N − 6 = −1 (a carga do íon), então N = +5."
+                },
+                {
+                    pergunta: "Qual é o NOX do enxofre no dióxido de enxofre, SO₂?",
+                    opcoes: ["+4", "+2", "+6", "−4"],
+                    correta: 0,
+                    explicacao: "O: 2 × −2 = −4. Para a soma dar zero, o enxofre tem NOX +4."
+                },
+                {
+                    pergunta: "Nos hidretos metálicos, como o NaH, qual é o NOX do hidrogênio?",
+                    opcoes: ["−1", "+1", "0", "+2"],
+                    correta: 0,
+                    explicacao: "É uma exceção! Ligado a metal, o hidrogênio fica com NOX −1. O sódio fica com +1."
+                },
+                {
+                    pergunta: "Qual é o NOX do alumínio no óxido de alumínio, Al₂O₃?",
+                    opcoes: ["+3", "+2", "+6", "−3"],
+                    correta: 0,
+                    explicacao: "O: 3 × −2 = −6. Os 2 alumínios somam +6, então cada um tem NOX +3."
+                },
+                {
+                    pergunta: "Qual é o NOX do carbono no carbonato de cálcio, CaCO₃?",
+                    opcoes: ["+4", "+2", "−4", "+6"],
+                    correta: 0,
+                    explicacao: "Ca = +2 e O: 3 × −2 = −6. +2 + C − 6 = 0, então C = +4."
+                },
+                {
+                    pergunta: "Na reação Cu + 2Ag⁺ → Cu²⁺ + 2Ag, o NOX do cobre vai de:",
+                    opcoes: ["0 para +2", "+2 para 0", "0 para +1", "+1 para +2"],
+                    correta: 0,
+                    explicacao: "O cobre metálico (0) vira Cu²⁺ (+2): ele perdeu 2 elétrons e oxidou."
                 }
             ]
         },
@@ -757,6 +1057,66 @@ document.addEventListener("DOMContentLoaded", () => {
                     opcoes: ["Oxida com o calor e o oxigênio do motor", "Ganha prótons", "Vira água", "Reduz e vira gasolina"],
                     correta: 0,
                     explicacao: "Com o calor do motor, o óleo oxida e forma resíduos escuros, por isso ele precisa ser trocado."
+                },
+                {
+                    pergunta: "Por que guardar a maçã cortada na geladeira faz ela escurecer mais devagar?",
+                    opcoes: ["O frio deixa a reação de oxidação mais lenta", "O frio tira o oxigênio da maçã", "A geladeira tem vitamina C", "O frio deixa a maçã ácida"],
+                    correta: 0,
+                    explicacao: "Em temperatura baixa as reações químicas ficam mais lentas, inclusive a oxidação que escurece a fruta."
+                },
+                {
+                    pergunta: "Os vaga-lumes brilham por causa de:",
+                    opcoes: ["Uma reação de oxidação de uma substância chamada luciferina", "Pequenas pilhas no corpo", "Energia solar guardada", "Fogo de verdade"],
+                    correta: 0,
+                    explicacao: "Uma enzima faz a luciferina oxidar, e essa reação libera energia em forma de luz, quase sem calor."
+                },
+                {
+                    pergunta: "O nome \"inox\", de panelas e talheres, quer dizer:",
+                    opcoes: ["Inoxidável: aço que resiste à oxidação", "Aço sem ferro", "Aço feito de ouro", "Aço magnético"],
+                    correta: 0,
+                    explicacao: "Inox é a abreviação de inoxidável. É um aço que enferruja muito pouco."
+                },
+                {
+                    pergunta: "O aço inox resiste à ferrugem porque tem:",
+                    opcoes: ["Cromo, que forma uma camada protetora de óxido", "Ouro misturado", "Tinta por dentro", "Muito oxigênio"],
+                    correta: 0,
+                    explicacao: "O cromo do aço oxida e forma uma película fina e invisível que protege o ferro por baixo."
+                },
+                {
+                    pergunta: "Por que uma pilha acaba depois de um tempo?",
+                    opcoes: ["Os reagentes da reação REDOX vão sendo consumidos", "Os elétrons ficam cansados", "Ela esquenta e derrete", "Ela perde o rótulo"],
+                    correta: 0,
+                    explicacao: "Quando acaba o metal que oxida ou a substância que reduz, a reação para e a pilha não gera mais corrente."
+                },
+                {
+                    pergunta: "O cabelo descolorido com água oxigenada clareia porque:",
+                    opcoes: ["A água oxigenada oxida os pigmentos do cabelo", "Ela tinge o cabelo de branco", "Ela arranca o cabelo", "Ela reduz o cabelo a pó"],
+                    correta: 0,
+                    explicacao: "A água oxigenada é um oxidante: ela quebra a melanina (o pigmento), e o fio fica mais claro."
+                },
+                {
+                    pergunta: "Por que o fogo apaga quando tampamos uma panela em chamas?",
+                    opcoes: ["Falta oxigênio para a combustão continuar", "A tampa esfria tudo na hora", "A tampa tem água", "O fogo foge pelo cabo"],
+                    correta: 0,
+                    explicacao: "Sem oxigênio a reação REDOX da queima para. Atenção: nunca jogue água em óleo pegando fogo."
+                },
+                {
+                    pergunta: "Os bafômetros modernos medem o álcool usando:",
+                    opcoes: ["Uma célula a combustível que oxida o álcool e gera corrente", "Uma câmera", "Um ímã", "Uma balança"],
+                    correta: 0,
+                    explicacao: "O álcool do sopro oxida dentro do aparelho e gera uma corrente elétrica. Quanto mais álcool, maior a corrente."
+                },
+                {
+                    pergunta: "Dizemos que o corpo \"queima\" os alimentos. Isso quer dizer que eles:",
+                    opcoes: ["São oxidados nas células, liberando energia", "Pegam fogo no estômago", "Viram metais", "Reduzem e liberam oxigênio"],
+                    correta: 0,
+                    explicacao: "Não tem fogo, mas é uma oxidação: os nutrientes perdem elétrons para o oxigênio e liberam energia, como numa combustão lenta."
+                },
+                {
+                    pergunta: "Por que pulseiras e brincos de prata escurecem?",
+                    opcoes: ["A prata reage com compostos de enxofre do ar e do suor", "A prata vira ferro", "Por causa da luz do sol", "A prata derrete aos poucos"],
+                    correta: 0,
+                    explicacao: "A prata oxida e forma sulfeto de prata, que é preto. Por isso ela vai escurecendo com o tempo."
                 }
             ]
         }
