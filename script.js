@@ -97,7 +97,9 @@ function preencherSemestres(curso, semestreEscolhido) {
 }
 
 if (campoCurso) {
+    // "input" e "change": alguns celulares só disparam um dos dois
     campoCurso.addEventListener("change", () => preencherSemestres(campoCurso.value, null));
+    campoCurso.addEventListener("input", () => preencherSemestres(campoCurso.value, null));
 }
 
 function textoCurso(perfil) {
